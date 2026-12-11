@@ -1,0 +1,2 @@
+﻿record_id,country,iso_code,category,proposed_class,item_name,translation,source_file,source_sheet,source_row,reason
+IR_cui_067,Iran,IR,cuisine,Dish,,نان,cuisine.xlsx,Iran,67,missing Item (English name)
