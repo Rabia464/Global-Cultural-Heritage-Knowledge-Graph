@@ -3,58 +3,18 @@
   xmlns:owl="http://www.w3.org/2002/07/owl#"
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:ch="http://www.semanticweb.org/rabia/cultural-heritage#"
 >
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#NonSportsArtifact">
-    <rdfs:label>NonSportsArtifact</rdfs:label>
-    <rdfs:comment>Complement of SportsArtifact. Defined later.</rdfs:comment>
-  </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#wikidataId">
-    <rdfs:label>wikidataId</rdfs:label>
-    <rdfs:comment>Wikidata identifier (Q-number). Only filled where a link was verified.</rdfs:comment>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#AsianArtifact">
-    <rdfs:label>AsianArtifact</rdfs:label>
-    <rdfs:comment>Artifact associated with an Asian country. Defined later.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Dish">
-    <rdfs:label>Dish</rdfs:label>
-    <rdfs:comment>A dish from the cuisine category.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#partOfContinent">
-    <rdfs:label>partOfContinent</rdfs:label>
-    <rdfs:comment>The continent a country belongs to.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#description">
-    <rdfs:label>description</rdfs:label>
-    <rdfs:comment>Short description. Not in SCALE; only filled from DBpedia for a subset.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#isoCountryCode">
-    <rdfs:label>isoCountryCode</rdfs:label>
-    <rdfs:comment>ISO 3166-1 alpha-2 code of the country.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam">
-    <rdfs:label>SportsTeam</rdfs:label>
-    <rdfs:comment>A sports team.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#describesArtifact">
-    <rdfs:label>describesArtifact</rdfs:label>
-    <rdfs:comment>A source record describes one artifact (provenance).</rdfs:comment>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#partOfDataset">
+    <rdfs:label>partOfDataset</rdfs:label>
+    <rdfs:comment>The dataset a source record comes from.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Dataset"/>
   </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#representsCountry">
-    <rdfs:label>representsCountry</rdfs:label>
-    <rdfs:comment>A sportsperson or team represents a country. Subproperty of associatedWithCountry.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsArtifact"/>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#locatedInCountry">
+    <rdfs:label>locatedInCountry</rdfs:label>
+    <rdfs:comment>A landmark is located in a country. Subproperty of associatedWithCountry.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
     <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
     <rdfs:subPropertyOf>
       <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry">
@@ -65,16 +25,155 @@
       </owl:ObjectProperty>
     </rdfs:subPropertyOf>
   </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#nativeName">
-    <rdfs:label>nativeName</rdfs:label>
-    <rdfs:comment>Name in the country's language (SCALE field Translation). Absent for some countries.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#celebratedIn">
+    <rdfs:label>celebratedIn</rdfs:label>
+    <rdfs:comment>A festival or holiday is celebrated in a country. Subproperty of associatedWithCountry.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#FestivalOrHoliday"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#representsCountry">
+    <rdfs:label>representsCountry</rdfs:label>
+    <rdfs:comment>A sportsperson or team represents a country. Subproperty of associatedWithCountry.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsArtifact"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#wikidataId">
+    <rdfs:label>wikidataId</rdfs:label>
+    <rdfs:comment>Wikidata identifier (Q-number). Only filled where a link was verified.</rdfs:comment>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#sourceReference">
-    <rdfs:label>sourceReference</rdfs:label>
-    <rdfs:comment>Original file, sheet and row of the SCALE record.</rdfs:comment>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#AsianArtifact">
+    <rdfs:label>AsianArtifact</rdfs:label>
+    <rdfs:comment>Artifact associated with an Asian country. Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="Nd73f53d3ad8e415599877af034aecb29">
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+          <owl:Restriction rdf:nodeID="N670f6a2e54bc4ade8ce29287e6131d66">
+            <owl:onProperty rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
+            <owl:someValuesFrom>
+              <owl:Class rdf:nodeID="N7526df3c65984b3d9771961f17da2dd8">
+                <owl:intersectionOf rdf:parseType="Collection">
+                  <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+                  <owl:Restriction rdf:nodeID="N7f6f41ffb9314a7e989df8aabd5f76d7">
+                    <owl:onProperty>
+                      <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#partOfContinent">
+                        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+                        <rdfs:label>partOfContinent</rdfs:label>
+                        <rdfs:comment>The continent a country belongs to.</rdfs:comment>
+                        <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+                        <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+                      </owl:ObjectProperty>
+                    </owl:onProperty>
+                    <owl:someValuesFrom>
+                      <owl:Class rdf:nodeID="N1db3bb9f447e4fa8bba82575d734c70c">
+                        <owl:oneOf rdf:parseType="Collection">
+                          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_asia"/>
+                        </owl:oneOf>
+                      </owl:Class>
+                    </owl:someValuesFrom>
+                  </owl:Restriction>
+                </owl:intersectionOf>
+              </owl:Class>
+            </owl:someValuesFrom>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#belongsToCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>belongsToCategory</rdfs:label>
+    <rdfs:comment>The SCALE cultural category of an artifact.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+  </owl:ObjectProperty>
+  <owl:AllDifferent rdf:nodeID="Nefd90d6e68094af5b6460efdcff11e0c">
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_cuisine"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_clothing_and_accessories"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_holidays_and_festivals"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_landmarks"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_historical_events"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_people"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_teams"/>
+    </owl:distinctMembers>
+  </owl:AllDifferent>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#ClothingItem">
+    <rdfs:label>ClothingItem</rdfs:label>
+    <rdfs:comment>Garment or Accessory (SCALE does not separate them). Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="Nb01c788783d24ac5b3608e2533fa4095">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Garment"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Accessory"/>
+        </owl:unionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <rdf:Description rdf:nodeID="N97fc459a33854a1abd04851ba9d27eac">
+    <rdf:first>
+      <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_asia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+        <rdfs:label>Asia</rdfs:label>
+      </owl:NamedIndividual>
+    </rdf:first>
+    <rdf:rest rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_europe"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_north_america"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_south_america"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_oceania"/>
+    </rdf:rest>
+  </rdf:Description>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SharedArtifact">
+    <rdfs:label>SharedArtifact</rdfs:label>
+    <rdfs:comment>Artifact associated with more than one country. Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="Ne60e95af92264559940d1dcb7cd6a2da">
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+          <owl:Restriction rdf:nodeID="N51da24ada4aa453a9ff934680bbc7e52">
+            <owl:onProperty rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
+            <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+            <owl:onClass rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#describesArtifact">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:label>describesArtifact</rdfs:label>
+    <rdfs:comment>A source record describes one artifact (provenance).</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#NonSportsArtifact">
+    <rdfs:label>NonSportsArtifact</rdfs:label>
+    <rdfs:comment>Complement of SportsArtifact. Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="N44ce0a730985463993f3539024c9d71d">
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+          <owl:Class rdf:nodeID="N3b887af0dfe741b79791ff3d8b094f42">
+            <owl:complementOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsArtifact"/>
+          </owl:Class>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#categoryName">
+    <rdfs:label>categoryName</rdfs:label>
+    <rdfs:comment>Name of the cultural category.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#countryName">
+    <rdfs:label>countryName</rdfs:label>
+    <rdfs:comment>Name of the country.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
   <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#hasArtifact">
@@ -84,107 +183,186 @@
     <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
     <owl:inverseOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
   </owl:ObjectProperty>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson">
-    <rdfs:label>Sportsperson</rdfs:label>
-    <rdfs:comment>A sportsperson.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Accessory">
-    <rdfs:label>Accessory</rdfs:label>
-    <rdfs:comment>A clothing accessory.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#partOfDataset">
-    <rdfs:label>partOfDataset</rdfs:label>
-    <rdfs:comment>The dataset a source record comes from.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Dataset"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#belongsToCategory">
-    <rdfs:label>belongsToCategory</rdfs:label>
-    <rdfs:comment>The SCALE cultural category of an artifact.</rdfs:comment>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#nativeName">
+    <rdfs:label>nativeName</rdfs:label>
+    <rdfs:comment>Name in the country's language (SCALE field Translation). Absent for some countries.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
-  </owl:ObjectProperty>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:Ontology rdf:about="http://www.semanticweb.org/rabia/cultural-heritage">
+    <rdfs:label>Global Cultural Heritage Ontology (TBox)</rdfs:label>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#sourceReference">
+    <rdfs:label>sourceReference</rdfs:label>
+    <rdfs:comment>Original file, sheet and row of the SCALE record.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
   <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#artifactName">
     <rdfs:label>artifactName</rdfs:label>
     <rdfs:comment>English name of the artifact (SCALE field Item).</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#countryName">
-    <rdfs:label>countryName</rdfs:label>
-    <rdfs:comment>Name of the country.</rdfs:comment>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#isoCountryCode">
+    <rdfs:label>isoCountryCode</rdfs:label>
+    <rdfs:comment>ISO 3166-1 alpha-2 code of the country.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#categoryName">
-    <rdfs:label>categoryName</rdfs:label>
-    <rdfs:comment>Name of the cultural category.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Dish">
+    <rdfs:label>Dish</rdfs:label>
+    <rdfs:comment>A dish from the cuisine category.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Festival"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Holiday"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Garment"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Accessory"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#description">
+    <rdfs:label>description</rdfs:label>
+    <rdfs:comment>Short description. Not in SCALE; only filled from DBpedia for a subset.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#celebratedIn">
-    <rdfs:label>celebratedIn</rdfs:label>
-    <rdfs:comment>A festival or holiday is celebrated in a country. Subproperty of associatedWithCountry.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#FestivalOrHoliday"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
-    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Holiday">
-    <rdfs:label>Holiday</rdfs:label>
-    <rdfs:comment>A holiday.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+  <owl:AllDisjointClasses rdf:nodeID="N7416a748ee444feeb14f9e6ba0eea20f">
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Dataset"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AllDifferent rdf:nodeID="Ndc3f6e94ac5d4405bc3640fdcefda29b">
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_africa"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_asia"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_europe"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_north_america"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_south_america"/>
+      <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_oceania"/>
+    </owl:distinctMembers>
+  </owl:AllDifferent>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#FestivalOrHoliday">
+    <rdfs:label>FestivalOrHoliday</rdfs:label>
+    <rdfs:comment>Festival or Holiday (SCALE does not separate them). Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="Ncba6610b83b94f0f8e7977085ff40326">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Festival"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Holiday"/>
+        </owl:unionOf>
+      </owl:Class>
+    </owl:equivalentClass>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Garment">
     <rdfs:label>Garment</rdfs:label>
     <rdfs:comment>A garment.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Accessory"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
   </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#ClothingItem">
-    <rdfs:label>ClothingItem</rdfs:label>
-    <rdfs:comment>Garment or Accessory (SCALE does not separate them). Defined later.</rdfs:comment>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Accessory">
+    <rdfs:label>Accessory</rdfs:label>
+    <rdfs:comment>A clothing accessory.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Festival">
     <rdfs:label>Festival</rdfs:label>
     <rdfs:comment>A festival.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Garment"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Accessory"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
   </owl:Class>
-  <owl:Ontology rdf:about="http://www.semanticweb.org/rabia/cultural-heritage">
-    <rdfs:label>Global Cultural Heritage Ontology (TBox)</rdfs:label>
-  </owl:Ontology>
-  <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#locatedInCountry">
-    <rdfs:label>locatedInCountry</rdfs:label>
-    <rdfs:comment>A landmark is located in a country. Subproperty of associatedWithCountry.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Country"/>
-    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#associatedWithCountry"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent">
-    <rdfs:label>HistoricalEvent</rdfs:label>
-    <rdfs:comment>A historical event.</rdfs:comment>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_europe">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+    <rdfs:label>Europe</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam">
+    <rdfs:label>SportsTeam</rdfs:label>
+    <rdfs:comment>A sports team.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
   </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SharedArtifact">
-    <rdfs:label>SharedArtifact</rdfs:label>
-    <rdfs:comment>Artifact associated with more than one country. Defined later.</rdfs:comment>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Holiday">
+    <rdfs:label>Holiday</rdfs:label>
+    <rdfs:comment>A holiday.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Garment"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Accessory"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Landmark"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson">
+    <rdfs:label>Sportsperson</rdfs:label>
+    <rdfs:comment>A sportsperson.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_historical_events">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>historical_events</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">historical_events</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_africa">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+    <rdfs:label>Africa</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_people">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>sports_people</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sports_people</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SportsArtifact">
+    <rdfs:label>SportsArtifact</rdfs:label>
+    <rdfs:comment>Sportsperson or SportsTeam. Defined later.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="N3086bc5b66a245a28c8a6146a166e850">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
+        </owl:unionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_teams">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>sports_teams</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sports_teams</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Dataset">
+    <rdfs:label>Dataset</rdfs:label>
+    <rdfs:comment>A source dataset (SCALE).</rdfs:comment>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Landmark">
     <rdfs:label>Landmark</rdfs:label>
     <rdfs:comment>A landmark.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact">
     <rdfs:label>CulturalArtifact</rdfs:label>
     <rdfs:comment>A culturally salient item associated with a country.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#FestivalOrHoliday">
-    <rdfs:label>FestivalOrHoliday</rdfs:label>
-    <rdfs:comment>Festival or Holiday (SCALE does not separate them). Defined later.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Dataset">
-    <rdfs:label>Dataset</rdfs:label>
-    <rdfs:comment>A source dataset (SCALE).</rdfs:comment>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Country">
     <rdfs:label>Country</rdfs:label>
@@ -193,17 +371,81 @@
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#Continent">
     <rdfs:label>Continent</rdfs:label>
     <rdfs:comment>A continent a country belongs to.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="N701a78053cfd49e5a2536558e9b1f0c8">
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_africa"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_asia"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_europe"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_north_america"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_south_america"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_oceania"/>
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
   </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory">
-    <rdfs:label>CulturalCategory</rdfs:label>
-    <rdfs:comment>One of the 7 SCALE cultural aspects.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SportsArtifact">
-    <rdfs:label>SportsArtifact</rdfs:label>
-    <rdfs:comment>Sportsperson or SportsTeam. Defined later.</rdfs:comment>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_landmarks">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>landmarks</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">landmarks</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_clothing_and_accessories">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>clothing_and_accessories</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">clothing_and_accessories</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#HistoricalEvent">
+    <rdfs:label>HistoricalEvent</rdfs:label>
+    <rdfs:comment>A historical event.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalArtifact"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Sportsperson"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#SportsTeam"/>
   </owl:Class>
   <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#SourceRecord">
     <rdfs:label>SourceRecord</rdfs:label>
     <rdfs:comment>A row of the original SCALE data, kept for provenance.</rdfs:comment>
   </owl:Class>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_oceania">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+    <rdfs:label>Oceania</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory">
+    <rdfs:label>CulturalCategory</rdfs:label>
+    <rdfs:comment>One of the 7 SCALE cultural aspects.</rdfs:comment>
+    <owl:equivalentClass>
+      <owl:Class rdf:nodeID="N8a839c15122d4bb58ac99b624067aefc">
+        <owl:oneOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_cuisine"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_clothing_and_accessories"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_holidays_and_festivals"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_landmarks"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_historical_events"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_people"/>
+          <rdf:Description rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_sports_teams"/>
+        </owl:oneOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_holidays_and_festivals">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>holidays_and_festivals</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">holidays_and_festivals</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#cat_cuisine">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#CulturalCategory"/>
+    <rdfs:label>cuisine</rdfs:label>
+    <ch:categoryName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cuisine</ch:categoryName>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_north_america">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+    <rdfs:label>North America</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rabia/cultural-heritage#continent_south_america">
+    <rdf:type rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#Continent"/>
+    <rdfs:label>South America</rdfs:label>
+  </owl:NamedIndividual>
+  <rdf:Description rdf:nodeID="N59e106c7cdd84ddc9fa6444422ba7216">
+    <rdf:first rdf:resource="http://www.semanticweb.org/rabia/cultural-heritage#continent_oceania"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
 </rdf:RDF>
