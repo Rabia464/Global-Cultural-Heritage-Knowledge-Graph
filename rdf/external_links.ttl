@@ -1,0 +1,149 @@
+@prefix ch: <http://www.semanticweb.org/rabia/cultural-heritage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ch:country_AE ch:wikidataId "Q878"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/United_Arab_Emirates>,
+        <http://www.wikidata.org/entity/Q878>,
+        <https://sws.geonames.org/290557/> .
+
+ch:country_AM ch:wikidataId "Q399"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Armenia>,
+        <http://www.wikidata.org/entity/Q399>,
+        <https://sws.geonames.org/174982/> .
+
+ch:country_AR ch:wikidataId "Q414"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Argentina>,
+        <http://www.wikidata.org/entity/Q414>,
+        <https://sws.geonames.org/3865483/> .
+
+ch:country_AU ch:wikidataId "Q408"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Australia>,
+        <http://www.wikidata.org/entity/Q408>,
+        <https://sws.geonames.org/2077456/> .
+
+ch:country_BR ch:wikidataId "Q155"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Brazil>,
+        <http://www.wikidata.org/entity/Q155>,
+        <https://sws.geonames.org/3469034/> .
+
+ch:country_CA ch:wikidataId "Q16"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Canada>,
+        <http://www.wikidata.org/entity/Q16>,
+        <https://sws.geonames.org/6251999/> .
+
+ch:country_CN ch:wikidataId "Q148"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/China>,
+        <http://www.wikidata.org/entity/Q148>,
+        <https://sws.geonames.org/1814991/> .
+
+ch:country_CO ch:wikidataId "Q739"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Colombia>,
+        <http://www.wikidata.org/entity/Q739>,
+        <https://sws.geonames.org/3686110/> .
+
+ch:country_DE ch:wikidataId "Q183"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Germany>,
+        <http://www.wikidata.org/entity/Q183>,
+        <https://sws.geonames.org/2921044/> .
+
+ch:country_ES ch:wikidataId "Q29"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Spain>,
+        <http://www.wikidata.org/entity/Q29>,
+        <https://sws.geonames.org/2510769/> .
+
+ch:country_ET ch:wikidataId "Q115"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Ethiopia>,
+        <http://www.wikidata.org/entity/Q115>,
+        <https://sws.geonames.org/337996/> .
+
+ch:country_FR ch:wikidataId "Q142"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/France>,
+        <http://www.wikidata.org/entity/Q142>,
+        <https://sws.geonames.org/3017382/> .
+
+ch:country_GH ch:wikidataId "Q117"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Ghana>,
+        <http://www.wikidata.org/entity/Q117>,
+        <https://sws.geonames.org/2300660/> .
+
+ch:country_GR ch:wikidataId "Q41"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Greece>,
+        <http://www.wikidata.org/entity/Q41>,
+        <https://sws.geonames.org/390903/> .
+
+ch:country_ID ch:wikidataId "Q252"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Indonesia>,
+        <http://www.wikidata.org/entity/Q252>,
+        <https://sws.geonames.org/1643084/> .
+
+ch:country_IN ch:wikidataId "Q668"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/India>,
+        <http://www.wikidata.org/entity/Q668>,
+        <https://sws.geonames.org/1269750/> .
+
+ch:country_IR ch:wikidataId "Q794"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Iran>,
+        <http://www.wikidata.org/entity/Q794>,
+        <https://sws.geonames.org/130758/> .
+
+ch:country_IT ch:wikidataId "Q38"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Italy>,
+        <http://www.wikidata.org/entity/Q38>,
+        <https://sws.geonames.org/3175395/> .
+
+ch:country_JP ch:wikidataId "Q17"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Japan>,
+        <http://www.wikidata.org/entity/Q17>,
+        <https://sws.geonames.org/1861060/> .
+
+ch:country_KR ch:wikidataId "Q884"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/South_Korea>,
+        <http://www.wikidata.org/entity/Q884>,
+        <https://sws.geonames.org/1835841/> .
+
+ch:country_MA ch:wikidataId "Q1028"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Morocco>,
+        <http://www.wikidata.org/entity/Q1028>,
+        <https://sws.geonames.org/2542007/> .
+
+ch:country_MX ch:wikidataId "Q96"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Mexico>,
+        <http://www.wikidata.org/entity/Q96>,
+        <https://sws.geonames.org/3996063/> .
+
+ch:country_NG ch:wikidataId "Q1033"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Nigeria>,
+        <http://www.wikidata.org/entity/Q1033>,
+        <https://sws.geonames.org/2328926/> .
+
+ch:country_PE ch:wikidataId "Q419"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Peru>,
+        <http://www.wikidata.org/entity/Q419>,
+        <https://sws.geonames.org/3932488/> .
+
+ch:country_PT ch:wikidataId "Q45"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Portugal>,
+        <http://www.wikidata.org/entity/Q45>,
+        <https://sws.geonames.org/2264397/> .
+
+ch:country_RU ch:wikidataId "Q159"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Russia>,
+        <http://www.wikidata.org/entity/Q159>,
+        <https://sws.geonames.org/2017370/> .
+
+ch:country_TH ch:wikidataId "Q869"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Thailand>,
+        <http://www.wikidata.org/entity/Q869>,
+        <https://sws.geonames.org/1605651/> .
+
+ch:country_US ch:wikidataId "Q30"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/United_States>,
+        <http://www.wikidata.org/entity/Q30>,
+        <https://sws.geonames.org/6252001/> .
+
+ch:country_ZA ch:wikidataId "Q258"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/South_Africa>,
+        <http://www.wikidata.org/entity/Q258>,
+        <https://sws.geonames.org/953987/> .
+
