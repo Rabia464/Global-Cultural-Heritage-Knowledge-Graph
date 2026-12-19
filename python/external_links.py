@@ -141,6 +141,7 @@ def cmd_candidates():
     df = pd.read_csv(CSV_IN, encoding="utf-8-sig")
     df = df[~df.multi_country_flag.astype(bool)]  # merged artifacts have different IRIs; skip them
     rows, done, calls, fails = [], {c: 0 for c in CAPS}, 0, 0
+    searched = {c: 0 for c in CAPS}
     try:
       for pos in range(0, 40):  # walk down each country's list, spreading across countries
         for cat in CAPS:
@@ -163,6 +164,7 @@ def cmd_candidates():
                     time.sleep(5)
                     continue
                 calls += 1
+                searched[cat] += 1
                 if calls % 25 == 0:
                     print(f"  ...{calls} searches done, matched so far: {done}", flush=True)
                 time.sleep(0.5)
@@ -179,8 +181,79 @@ def cmd_candidates():
     with open(CAND_CSV, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f); w.writerow(["record_id", "category", "country", "item_name", "wikidata_id", "wikidata_label", "wikidata_description", "confirm"])
         w.writerows(rows)
+    with open("rdf/search_stats.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(["category", "items_searched", "items_with_exact_label_match"])
+        for c in CAPS: w.writerow([c, searched[c], done[c]])
+    print(f"Searched per category: {searched}")
     print(f"Wrote {len(rows)} candidate rows ({done}) to {CAND_CSV}")
     print("Open it, check wikidata_description against item_name + country, then write yes (one row per record) or no in 'confirm'.")
+
+
+YES_PAIRS = {  # (record_id, wikidata_id) reviewed against the Wikidata description, country and label
+    ("AM_lan_002", "Q3107472"), ("AR_lan_002", "Q11073333"), ("AU_lan_002", "Q21929053"),
+    ("CA_lan_002", "Q126937160"), ("CO_lan_002", "Q16440718"), ("DE_lan_002", "Q98337641"),
+    ("ES_lan_002", "Q57500212"), ("ET_lan_002", "Q113556137"), ("FR_lan_002", "Q3398503"),
+    ("AU_his_002", "Q7438642"), ("BR_his_002", "Q2745716"), ("CA_his_002", "Q5499726"),
+    ("CO_his_002", "Q112111634"), ("DE_his_002", "Q449819"), ("ES_his_002", "Q22314611"),
+    ("ET_his_002", "Q5403515"), ("FR_his_002", "Q16531723"), ("GH_his_003", "Q24890108"),
+    ("AE_cui_002", "Q16841203"), ("AU_cui_002", "Q6418060"), ("CA_cui_002", "Q5186070"),
+    ("CN_cui_002", "Q2476688"), ("CO_cui_002", "Q3006733"), ("ES_cui_002", "Q102311007"),
+    ("AM_spp_002", "Q2047052"), ("BR_spp_002", "Q16264417"), ("CN_spp_002", "Q33104570"),
+}
+
+
+def cmd_confirm():
+    """Fill in 'yes' for the reviewed matches so the CSV does not have to be edited by hand."""
+    rows = list(csv.DictReader(open(CAND_CSV, encoding="utf-8-sig")))
+    found = set()
+    for r in rows:
+        key = (r["record_id"], r["wikidata_id"])
+        if key in YES_PAIRS:
+            r["confirm"] = "yes"; found.add(key)
+    with open(CAND_CSV, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    print(f"Marked {len(found)} rows as yes (of {len(YES_PAIRS)} reviewed matches).")
+    missing = sorted(YES_PAIRS - found)
+    if missing:
+        print("Not found in your CSV (candidates may differ); these were skipped:", missing)
+
+
+def cmd_rate():
+    """Estimate, on a RANDOM sample, how often a SCALE item has a Wikidata entity with exactly the same label.
+    Compares the first 20 items of each country list (head) with the rest (tail). Not a confirmed-match rate."""
+    df = pd.read_csv(CSV_IN, encoding="utf-8-sig")
+    df = df[~df.multi_country_flag.astype(bool)]
+    out, table = [], []
+    for cat in CAPS:
+        sub = df[df.category == cat]
+        sample = sub.sample(n=min(30, len(sub)), random_state=42)
+        n = fails = 0
+        for r in sample.itertuples():
+            try:
+                res = fetch_json(WDAPI, {"action": "wbsearchentities", "search": r.item_name, "language": "en",
+                                         "uselang": "en", "type": "item", "limit": 5, "format": "json"})
+                fails = 0
+            except Exception as e:
+                fails += 1
+                print(f"  skipped '{r.item_name}': {type(e).__name__}: {e}")
+                if fails >= 8:
+                    print("Too many consecutive errors. Wait a few minutes and run again."); break
+                time.sleep(5); continue
+            ok = any(h.get("label", "").casefold() == r.item_name.casefold() for h in res.get("search", []))
+            out.append([cat, r.record_id, r.source_row, r.item_name, ok]); n += 1
+            time.sleep(0.5)
+        print(f"  {cat}: {n} searched", flush=True)
+    os.makedirs("rdf", exist_ok=True)
+    with open("rdf/match_rate_sample.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(["category", "record_id", "source_row", "item_name", "exact_label_in_wikidata"]); w.writerows(out)
+    print("\nExact-label hit rate on a random sample (not confirmed matches):")
+    print(f"  {'category':18} {'sampled':>7} {'hit rate':>9} {'first 20 items':>16} {'later items':>14}")
+    for cat in CAPS:
+        rs = [r for r in out if r[0] == cat]
+        def pct(x): return f"{round(100*sum(1 for r in x if r[4])/len(x))}% (n={len(x)})" if x else "n/a"
+        head = [r for r in rs if r[2] <= 21]; tail = [r for r in rs if r[2] > 21]
+        print(f"  {cat:18} {len(rs):>7} {pct(rs):>9} {pct(head):>16} {pct(tail):>14}")
+    print("Wrote rdf/match_rate_sample.csv")
 
 
 def cmd_build():
@@ -201,12 +274,25 @@ def cmd_build():
         if t:
             g.add((a, OWL.sameAs, URIRef(dbpedia_iri(t))))
     g.serialize("rdf/external_links_artifacts.ttl", format="turtle")
+    stats = {}
+    if os.path.exists("rdf/search_stats.csv"):
+        stats = {r["category"]: r for r in csv.DictReader(open("rdf/search_stats.csv", encoding="utf-8-sig"))}
+    with open("rdf/link_match_stats.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(["category", "items_searched", "exact_label_match", "confirmed_by_you", "confirmed_of_searched_%"])
+        print("\nMatch rate per category (confirmed links / items searched):")
+        for c in CAPS:
+            n = sum(1 for r in yes if r["category"] == c)
+            srch = int(stats[c]["items_searched"]) if c in stats else 0
+            ex = int(stats[c]["items_with_exact_label_match"]) if c in stats else 0
+            pct = round(100 * n / srch, 1) if srch else ""
+            w.writerow([c, srch, ex, n, pct]); print(f"  {c:18} searched {srch:3}  exact label match {ex:3}  confirmed {n:3}  -> {pct}%")
+    print("Wrote rdf/link_match_stats.csv (use this table in your report)")
     print(f"Confirmed links: {len(yes)} of {len(rows)} candidate rows; with a DBpedia page: {len(titles)}; triples: {len(g)}")
     print("Wrote rdf/external_links_artifacts.ttl")
 
 
 if __name__ == "__main__":
-    cmds = {"countries": cmd_countries, "candidates": cmd_candidates, "build": cmd_build}
+    cmds = {"countries": cmd_countries, "candidates": cmd_candidates, "confirm": cmd_confirm, "rate": cmd_rate, "build": cmd_build}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
-        sys.exit("usage: python3 python/external_links.py [countries|candidates|build]")
+        sys.exit("usage: python3 python/external_links.py [countries|candidates|confirm|rate|build]")
     cmds[sys.argv[1]]()

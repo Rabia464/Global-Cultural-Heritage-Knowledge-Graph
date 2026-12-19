@@ -1,0 +1,101 @@
+@prefix ch: <http://www.semanticweb.org/rabia/cultural-heritage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ch:AE_cui_002 ch:wikidataId "Q16841203"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Harees>,
+        <http://www.wikidata.org/entity/Q16841203> .
+
+ch:AM_lan_002 ch:wikidataId "Q3107472"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Red_Bridge,_Yerevan>,
+        <http://www.wikidata.org/entity/Q3107472> .
+
+ch:AM_spp_002 ch:wikidataId "Q2047052"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Andrey_Movsisyan>,
+        <http://www.wikidata.org/entity/Q2047052> .
+
+ch:AR_lan_002 ch:wikidataId "Q11073333"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q11073333> .
+
+ch:AU_cui_002 ch:wikidataId "Q6418060"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Kitchener_bun>,
+        <http://www.wikidata.org/entity/Q6418060> .
+
+ch:AU_his_002 ch:wikidataId "Q7438642"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Scouts_Australia>,
+        <http://www.wikidata.org/entity/Q7438642> .
+
+ch:AU_lan_002 ch:wikidataId "Q21929053"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q21929053> .
+
+ch:BR_his_002 ch:wikidataId "Q2745716"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/S%C3%A3o_Paulo_Revolt_of_1924>,
+        <http://www.wikidata.org/entity/Q2745716> .
+
+ch:BR_spp_002 ch:wikidataId "Q16264417"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Weslley_(footballer,_born_January_1992)>,
+        <http://www.wikidata.org/entity/Q16264417> .
+
+ch:CA_cui_002 ch:wikidataId "Q5186070"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Crispy_Crunch>,
+        <http://www.wikidata.org/entity/Q5186070> .
+
+ch:CA_his_002 ch:wikidataId "Q5499726"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Free_Access_to_Law_Movement>,
+        <http://www.wikidata.org/entity/Q5499726> .
+
+ch:CA_lan_002 ch:wikidataId "Q126937160"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q126937160> .
+
+ch:CN_cui_002 ch:wikidataId "Q2476688"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Tanghulu>,
+        <http://www.wikidata.org/entity/Q2476688> .
+
+ch:CN_spp_002 ch:wikidataId "Q33104570"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Chen_Qiaoling>,
+        <http://www.wikidata.org/entity/Q33104570> .
+
+ch:CO_cui_002 ch:wikidataId "Q3006733"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Cuchuco>,
+        <http://www.wikidata.org/entity/Q3006733> .
+
+ch:CO_his_002 ch:wikidataId "Q112111634"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q112111634> .
+
+ch:CO_lan_002 ch:wikidataId "Q16440718"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q16440718> .
+
+ch:DE_his_002 ch:wikidataId "Q449819"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/German_Youth_Movement>,
+        <http://www.wikidata.org/entity/Q449819> .
+
+ch:DE_lan_002 ch:wikidataId "Q98337641"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q98337641> .
+
+ch:ES_cui_002 ch:wikidataId "Q102311007"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Torta_de_gazpacho>,
+        <http://www.wikidata.org/entity/Q102311007> .
+
+ch:ES_his_002 ch:wikidataId "Q22314611"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q22314611> .
+
+ch:ES_lan_002 ch:wikidataId "Q57500212"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q57500212> .
+
+ch:ET_his_002 ch:wikidataId "Q5403515"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/Ethiopia_Scout_Association>,
+        <http://www.wikidata.org/entity/Q5403515> .
+
+ch:ET_lan_002 ch:wikidataId "Q113556137"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q113556137> .
+
+ch:FR_his_002 ch:wikidataId "Q16531723"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q16531723> .
+
+ch:FR_lan_002 ch:wikidataId "Q3398503"^^xsd:string ;
+    owl:sameAs <http://www.wikidata.org/entity/Q3398503> .
+
+ch:GH_his_003 ch:wikidataId "Q24890108"^^xsd:string ;
+    owl:sameAs <http://dbpedia.org/resource/2016_Accra_floods>,
+        <http://www.wikidata.org/entity/Q24890108> .
+

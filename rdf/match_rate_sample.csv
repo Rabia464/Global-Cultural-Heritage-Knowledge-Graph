@@ -1,0 +1,121 @@
+﻿category,record_id,source_row,item_name,exact_label_in_wikidata
+landmarks,AM_lan_043,43,surb astvatsatsin church in garni,True
+landmarks,KR_lan_081,81,"archaeological site in bonghwang-dong, gimhae",True
+landmarks,MX_lan_054,54,torre reforma latino,True
+landmarks,MX_lan_013,13,palacio de velasco,True
+landmarks,NG_lan_029,29,greys hotel abuja,True
+landmarks,CN_lan_046,46,arbour,True
+landmarks,KR_lan_052,52,taegeukgi woodblock,True
+landmarks,GR_lan_053,53,castle of figaleia,True
+landmarks,GR_lan_037,37,"church of panagias eleousas, thiva",True
+landmarks,BR_lan_024,24,"edificação à rua washington luiz, 678",True
+landmarks,IN_lan_010,10,putreshwar mahadev temple,True
+landmarks,PT_lan_097,97,mosteiro de santa maria da vitória,False
+landmarks,IR_lan_095,95,tomb of shahzadeh qasem,False
+landmarks,CO_lan_064,64,aérodrome de la vega,True
+landmarks,TH_lan_082,82,royal flora ratchaphruek,True
+landmarks,ZA_lan_086,86,sterkfontein caves,False
+landmarks,TH_lan_023,23,phu wiang dinosaur museum,True
+landmarks,NG_lan_054,54,oropo art and signs,True
+landmarks,RU_lan_034,34,museum of evolutionary ecology and archeology,True
+landmarks,PE_lan_088,88,estadio municipal de pacasmayo,True
+landmarks,ID_lan_081,81,jakarta international equestrian park pulomas,False
+landmarks,TH_lan_072,72,throne hall in thailand,True
+landmarks,IT_lan_060,60,castello di falconara,True
+landmarks,US_lan_089,89,halls pond dam,True
+landmarks,MX_lan_015,15,escuela de artes y oficios para mujeres,True
+landmarks,GH_lan_084,84,agumatsa wildlife sanctuary,False
+landmarks,CN_lan_045,45,lockhart road sports centre,True
+landmarks,US_lan_006,6,astoria health center playground,True
+landmarks,CN_lan_074,74,shandong museum,True
+landmarks,JP_lan_013,13,akune port lighthouse,True
+historical_events,ID_his_063,63,trunajaya rebellion,True
+historical_events,KR_his_093,93,gwangju democratization movement,False
+historical_events,MA_his_081,81,1721 moroccan revolt,False
+historical_events,MX_his_034,34,tenochtitlan earthquake of 1475,True
+historical_events,US_his_011,11,grito de lares,True
+historical_events,ES_his_098,98,spanish civil war in extremadura,False
+historical_events,TH_his_047,47,death of king bhumibol adulyadej,False
+historical_events,CO_his_009,9,thousand days' war,True
+historical_events,ET_his_038,38,the reign of iyoas i,False
+historical_events,BR_his_043,43,artistic indianism,True
+historical_events,CN_his_079,79,boluan fanzheng,True
+historical_events,US_his_038,38,prison abolition movement,True
+historical_events,ES_his_016,16,diluvio de san dámaso,True
+historical_events,BR_his_044,44,mv-brasil,False
+historical_events,RU_his_015,15,angry patriots club,True
+historical_events,IR_his_055,55,2022 firuzabad floods,False
+historical_events,IR_his_084,84,2003 zarand earthquake,False
+historical_events,IT_his_011,11,battle of the himera river,True
+historical_events,AU_his_054,54,myall creek massacre,True
+historical_events,JP_his_094,94,1983 nihonkai-chubu earthquake,False
+historical_events,GH_his_042,42,the 1924 guggisberg constitution,False
+historical_events,AU_his_007,7,black war,True
+historical_events,ZA_his_037,37,1987 south africa floods,True
+historical_events,KR_his_024,24,construction of the gyeongbu line,False
+historical_events,ID_his_030,30,kalimantan physical revolution,True
+historical_events,CO_his_094,94,the odebrecht scandal,False
+historical_events,CA_his_078,78,the byng-king crisis,False
+historical_events,US_his_028,28,battle of saint charles,True
+historical_events,DE_his_012,12,la tour monument,True
+historical_events,AU_his_048,48,australian bicentenary,True
+cuisine,TH_cui_017,17,phat kaphrao,True
+cuisine,DE_cui_084,84,heringsalat,False
+cuisine,KR_cui_061,61,memil chongtteok,False
+cuisine,CA_cui_066,66,pouding chomeur aux bleuets,False
+cuisine,RU_cui_076,76,kotleta po-kievski,False
+cuisine,ZA_cui_058,58,amasi with putu,False
+cuisine,FR_cui_058,58,porchetta,True
+cuisine,FR_cui_023,23,pigeon pie,True
+cuisine,FR_cui_079,79,crêpes suzette à l'orange,False
+cuisine,MA_cui_011,11,meskouta mouskoutchou,False
+cuisine,MX_cui_097,97,tlacoyos de nopal,False
+cuisine,ID_cui_012,12,batiah saka,True
+cuisine,CN_cui_050,50,braised pork slices,True
+cuisine,US_cui_098,98,hash browns,False
+cuisine,KR_cui_017,17,gaetteok,True
+cuisine,FR_cui_025,25,pavé correzien,True
+cuisine,US_cui_100,100,reuben sandwich,True
+cuisine,US_cui_044,44,eggs benedict,True
+cuisine,IT_cui_035,35,flantse,True
+cuisine,JP_cui_030,30,dengaku,True
+cuisine,CA_cui_080,80,nanaimo bar martini,False
+cuisine,AU_cui_002,2,kitchener bun,True
+cuisine,MX_cui_026,26,hot chocolate,True
+cuisine,GH_cui_003,3,gablee,True
+cuisine,DE_cui_019,19,tartlet,True
+cuisine,MX_cui_041,41,gringas,True
+cuisine,ZA_cui_089,89,umqombothi,True
+cuisine,GR_cui_008,8,saganaki,True
+cuisine,MX_cui_034,34,garnacha,True
+cuisine,TH_cui_027,27,mu kratha,True
+sports_people,AM_spp_043,43,tigran gyozalyan,True
+sports_people,IT_spp_059,59,domiziana cavanna,True
+sports_people,CA_spp_087,87,keith primeau,True
+sports_people,MX_spp_014,14,manuel nájera,True
+sports_people,RU_spp_052,52,sofia vetokhina,True
+sports_people,IR_spp_059,59,javad arianmanesh,True
+sports_people,GR_spp_035,35,charalambos xanthopoulos,True
+sports_people,AE_spp_013,13,alia saeed mohammed,True
+sports_people,CN_spp_056,56,wang jiaxin,True
+sports_people,NG_spp_095,95,onyekachi nwadike,False
+sports_people,GR_spp_004,4,andreas vazaios,True
+sports_people,CA_spp_038,38,mike hughes,True
+sports_people,IN_spp_027,27,manu attri,True
+sports_people,CO_spp_080,80,aquivaldo mosquera,True
+sports_people,JP_spp_016,16,masafumi togano,True
+sports_people,GH_spp_050,50,abdul alhassan,True
+sports_people,FR_spp_064,64,vitaly halberstadt,True
+sports_people,US_spp_067,67,eric krenz,True
+sports_people,BR_spp_023,23,moradei,True
+sports_people,PE_spp_089,89,ayrton pretel,False
+sports_people,JP_spp_028,28,tomoki muramatsu,True
+sports_people,DE_spp_078,78,matthias tischer,True
+sports_people,ID_spp_099,99,leani ratri oktoviani,False
+sports_people,DE_spp_101,101,hannah stockbauer,True
+sports_people,IR_spp_064,64,k. soofizadeh,True
+sports_people,RU_spp_090,90,alexander khudjakov,True
+sports_people,CN_spp_046,46,wu chibing,True
+sports_people,IR_spp_046,46,navid afkari,True
+sports_people,NG_spp_094,94,onyekachi nwabuko,False
+sports_people,JP_spp_014,14,keisaku itokazu,True

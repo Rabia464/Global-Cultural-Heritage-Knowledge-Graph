@@ -1,0 +1,48 @@
+﻿record_id,category,country,item_name,wikidata_id,wikidata_label,wikidata_description,confirm
+AE_lan_002,landmarks,United Arab Emirates,d1,Q62091003,D1,first train line of Moscow central diameters,
+AM_lan_002,landmarks,Armenia,red bridge,Q3107472,Red Bridge,cultural heritage monument of Armenia,yes
+AM_lan_002,landmarks,Armenia,red bridge,Q55046850,Red Bridge,"bridge in Rinn, County Leitrim, Ireland",
+AR_lan_002,landmarks,Argentina,parque provincial esperanza,Q11073333,Parque provincial Esperanza,park in Argentina,yes
+AU_lan_002,landmarks,Australia,green avenue parklet,Q21929053,Green Avenue Parklet,"park in New South Wales, Australia",yes
+BR_lan_002,landmarks,Brazil,"edifício à avenida duque de caxias, 891",Q122154070,"Edifício à Avenida Duque de Caxias, 891",,
+CA_lan_002,landmarks,Canada,senator patrick burns memorial rock garden,Q126937160,Senator Patrick Burns Memorial Rock Garden,"rock garden in Calgary, Alberta, Canada",yes
+CN_lan_002,landmarks,China,xiaolou mosque,Q56875598,Xiaolou Mosque,mosque in Henan,
+CN_lan_002,landmarks,China,xiaolou mosque,Q60747074,Xiaolou Mosque,"mosque in Zhengzhou, Henan, China",
+CO_lan_002,landmarks,Colombia,polideportivo de itagüí,Q16440718,Polideportivo de Itagüí,"building in Itagüí, Colombia",yes
+DE_lan_002,landmarks,Germany,cultural heritage d-1-7436-0139 in rudelzhausen,Q98337641,Cultural heritage D-1-7436-0139 in Rudelzhausen,"cultural heritage monument in Rudelzhausen, Freising, Upper Bavaria, Bavaria, Germany",yes
+ES_lan_002,landmarks,Spain,"edifici al carrer colom, 13",Q57500212,"Edifici al carrer Colom, 13","building in Teulada, Spain",yes
+ET_lan_002,landmarks,Ethiopia,friendship square,Q9555157,Friendship Square,,
+ET_lan_002,landmarks,Ethiopia,friendship square,Q113556137,Friendship Square,"park in Addis Ababa, Ethiopia",yes
+FR_lan_002,landmarks,France,port de limay,Q3398503,port de Limay,port in France,yes
+AE_his_002,historical_events,United Arab Emirates,capture of julfar,Q121296921,Capture of Julfar,1633 battle,
+AR_his_002,historical_events,Argentina,terremoto de orán de 1871,Q6143114,Terremoto de Orán de 1871,,
+AU_his_002,historical_events,Australia,scouts australia,Q7438642,Scouts Australia,international youth organisation in Australia,yes
+BR_his_002,historical_events,Brazil,paulista revolution,Q2745716,Paulista Revolution,Rebellion in Brazil,yes
+CA_his_002,historical_events,Canada,free access to law movement,Q5499726,Free Access to Law Movement,international voluntary association,yes
+CN_his_002,historical_events,China,battle of hefei,Q4871198,Battle of Hefei,208-209 battle between warlords Cao Cao and Sun Quan,
+CN_his_002,historical_events,China,battle of hefei,Q19839899,Battle of Hefei,battle between Eastern Wu and Cao Wei in 231,
+CO_his_002,historical_events,Colombia,we belive colombia,Q112111634,We Belive Colombia,Colombian political party,yes
+DE_his_002,historical_events,Germany,german youth movement,Q449819,German Youth Movement,"social movement in Germany, 1896-",yes
+ES_his_002,historical_events,Spain,spanish revolution of 1848,Q22314611,Spanish Revolution of 1848,Unsuccessful uprisings that took place in Spain in the context of the revolutions of 1848,yes
+ET_his_002,historical_events,Ethiopia,ethiopia scout association,Q5403515,Ethiopia Scout Association,national Ethiopian scouts organization,yes
+FR_his_002,historical_events,France,battle of mons-en-vimeu,Q16531723,Battle of Mons-en-Vimeu,1421 battle,yes
+GH_his_003,historical_events,Ghana,2016 accra floods,Q24890108,2016 Accra floods,heavy rainfalls in Ghana,yes
+AE_cui_002,cuisine,United Arab Emirates,harees,Q16841203,Harees,"Arab dish made with wheat grain, meat and butter",yes
+AE_cui_002,cuisine,United Arab Emirates,harees,Q1585409,harees,Armenian dish,
+AR_cui_002,cuisine,Argentina,tang,Q16884251,Tang,family name,
+AR_cui_002,cuisine,Argentina,tang,Q2233706,Tang,Chinese family name (唐),
+AU_cui_002,cuisine,Australia,kitchener bun,Q6418060,Kitchener bun,sweet pastry made and sold in South Australia since 1915,yes
+CA_cui_002,cuisine,Canada,crispy crunch,Q5186070,Crispy Crunch,Canadian chocolate bar,yes
+CN_cui_002,cuisine,China,tanghulu,Q2476688,Tanghulu,skewers of glazed fruit (mainly hawthorn) mainly sold on the streets of Beijing and Tianjin,yes
+CO_cui_002,cuisine,Colombia,cuchuco,Q3006733,Cuchuco,Staple food in Colombia,yes
+DE_cui_002,cuisine,Germany,kloppschinken,Q106406706,Kloppschinken,,
+ES_cui_002,cuisine,Spain,torta de gazpacho,Q102311007,Torta de gazpacho,type of flatbread,yes
+AE_spp_002,sports_people,United Arab Emirates,nasir aziz,Q15963291,Nasir Aziz,cricketer,
+AM_spp_002,sports_people,Armenia,andrey movsisyan,Q2047052,Andrey Movsisyan,Armenian footballer (born 1975),yes
+AR_spp_002,sports_people,Argentina,wálter fabián bonatti,Q65708147,Wálter Fabián Bonatti,correspondence chess player,
+AU_spp_002,sports_people,Australia,joshua booth,Q16208926,Joshua Booth,Canadian politician,
+AU_spp_002,sports_people,Australia,joshua booth,Q130948538,Joshua Booth,researcher (ORCID 0000-0001-7269-6367),
+BR_spp_002,sports_people,Brazil,weslley silva santos rodrigues,Q16264417,Weslley Silva Santos Rodrigues,Brazilian association football player,yes
+CA_spp_002,sports_people,Canada,julie bellerose,Q116199700,Julie Bellerose,cyclist,
+CN_spp_002,sports_people,China,chen qiaoling,Q33104570,Chen Qiaoling,Chinese pole vaulter,yes
+CO_spp_002,sports_people,Colombia,julian andres gallego,Q108322307,Julian Andres Gallego,Colombian chess player,
