@@ -14,13 +14,13 @@ Rule: owl:sameAs is written ONLY for matches that are verified
  - countries: matched through the ISO 3166-1 alpha-2 code (Wikidata P297 and GeoNames countryInfo)
  - artifacts: only rows you explicitly confirmed with 'yes'.
 """
-import csv, json, os, sys, time, urllib.parse, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 import pandas as pd
 from rdflib import Graph, Namespace, Literal, URIRef, OWL, XSD
 
 CH = Namespace("http://www.semanticweb.org/rabia/cultural-heritage#")
 CSV_IN = "dataset/cleaned_scale.csv"
-UA = {"User-Agent": "GlobalCulturalHeritageKG/1.0 (university course project)"}
+UA = {"User-Agent": "GlobalCulturalHeritageKG/1.0 (university course project; https://github.com/Rabia464/Global-Cultural-Heritage-Knowledge-Graph)"}
 WDQS = "https://query.wikidata.org/sparql"
 WDAPI = "https://www.wikidata.org/w/api.php"
 GN_URL = "https://download.geonames.org/export/dump/countryInfo.txt"
@@ -35,7 +35,11 @@ def fetch_text(url, params=None, tries=3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read().decode("utf-8")
-        except Exception as e:
+        except urllib.error.HTTPError as e:
+            if i == tries - 1:
+                raise
+            time.sleep(15 * (i + 1) if e.code in (429, 503) else 2 * (i + 1))
+        except Exception:
             if i == tries - 1:
                 raise
             time.sleep(2 * (i + 1))
@@ -136,7 +140,7 @@ def cmd_countries():
 def cmd_candidates():
     df = pd.read_csv(CSV_IN, encoding="utf-8-sig")
     df = df[~df.multi_country_flag.astype(bool)]  # merged artifacts have different IRIs; skip them
-    rows, done, calls = [], {c: 0 for c in CAPS}, 0
+    rows, done, calls, fails = [], {c: 0 for c in CAPS}, 0, 0
     try:
       for pos in range(0, 40):  # walk down each country's list, spreading across countries
         for cat in CAPS:
@@ -146,10 +150,22 @@ def cmd_candidates():
                 if calls >= 250:   # safety limit on the number of searches
                     raise StopIteration
                 r = grp.sort_values("source_row").iloc[pos]
-                res = fetch_json(WDAPI, {"action": "wbsearchentities", "search": r.item_name, "language": "en",
-                                         "uselang": "en", "type": "item", "limit": 5, "format": "json"})
+                try:
+                    res = fetch_json(WDAPI, {"action": "wbsearchentities", "search": r.item_name, "language": "en",
+                                             "uselang": "en", "type": "item", "limit": 5, "format": "json"})
+                    fails = 0
+                except Exception as e:
+                    fails += 1
+                    print(f"  skipped '{r.item_name}': {type(e).__name__}: {e}")
+                    if fails >= 8:
+                        print("Too many consecutive errors (network or rate limit). Wait a few minutes and run again.")
+                        raise StopIteration
+                    time.sleep(5)
+                    continue
                 calls += 1
-                time.sleep(0.25)
+                if calls % 25 == 0:
+                    print(f"  ...{calls} searches done, matched so far: {done}", flush=True)
+                time.sleep(0.5)
                 hits = [h for h in res.get("search", []) if h.get("label", "").casefold() == r.item_name.casefold()][:2]
                 if hits:
                     done[cat] += 1
