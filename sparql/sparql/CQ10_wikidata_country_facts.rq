@@ -1,0 +1,24 @@
+# CQ10: Capital, population and official language of every country that has landmarks (federated query to Wikidata)
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT ?country ?capital (MAX(?pop) AS ?population)
+       (GROUP_CONCAT(DISTINCT ?lang; separator=", ") AS ?officialLanguages)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?c ch:countryName ?country ;
+     ch:wikidataId ?qid .
+  FILTER EXISTS { ?l a ch:Landmark ; ch:locatedInCountry ?c }
+  BIND (IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P36 ?cap ;
+        wdt:P1082 ?pop ;
+        wdt:P37 ?l2 .
+    ?cap rdfs:label ?capital . FILTER (LANG(?capital) = "en")
+    ?l2 rdfs:label ?lang . FILTER (LANG(?lang) = "en")
+  }
+}
+GROUP BY ?country ?capital
+ORDER BY ?country

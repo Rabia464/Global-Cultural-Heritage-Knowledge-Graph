@@ -1,0 +1,17 @@
+# CQ10 (run directly on the Wikidata endpoint https://query.wikidata.org/ ): capital, population and official language of the 29 countries.
+# The Wikidata identifiers below are the ones stored in our graph (ch:wikidataId, linked with owl:sameAs).
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+SELECT ?countryLabel ?capitalLabel (MAX(?pop) AS ?population) (GROUP_CONCAT(DISTINCT ?langLabel; separator=", ") AS ?officialLanguages)
+WHERE {
+  VALUES ?country { wd:Q878 wd:Q399 wd:Q414 wd:Q408 wd:Q155 wd:Q16 wd:Q148 wd:Q739 wd:Q183 wd:Q29 wd:Q115 wd:Q142 wd:Q117 wd:Q41 wd:Q252 wd:Q668 wd:Q794 wd:Q38 wd:Q17 wd:Q884 wd:Q1028 wd:Q96 wd:Q1033 wd:Q419 wd:Q45 wd:Q159 wd:Q869 wd:Q30 wd:Q258 }
+  ?country wdt:P36 ?capital ;
+           wdt:P1082 ?pop ;
+           wdt:P37 ?lang .
+  ?lang rdfs:label ?langLabel . FILTER (LANG(?langLabel) = "en")
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en" . }
+}
+GROUP BY ?countryLabel ?capitalLabel
+ORDER BY ?countryLabel

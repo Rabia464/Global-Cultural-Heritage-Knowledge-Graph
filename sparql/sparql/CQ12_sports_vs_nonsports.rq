@@ -1,0 +1,12 @@
+# CQ12: Sports / non-sports classification of artifacts (none is asserted as SportsArtifact or NonSportsArtifact)
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?classification (COUNT(DISTINCT ?a) AS ?artifacts)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?a ch:belongsToCategory ?cat .
+  BIND (IF(EXISTS { ?a a ch:Sportsperson } || EXISTS { ?a a ch:SportsTeam },
+           "SportsArtifact", "NonSportsArtifact") AS ?classification)
+}
+GROUP BY ?classification

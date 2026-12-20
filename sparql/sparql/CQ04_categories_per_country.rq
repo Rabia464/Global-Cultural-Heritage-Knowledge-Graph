@@ -1,0 +1,15 @@
+# CQ4: Which cultural categories are represented for each country?
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?country (COUNT(DISTINCT ?cat) AS ?numCategories)
+       (GROUP_CONCAT(DISTINCT ?cname; separator=", ") AS ?categories)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?a ch:associatedWithCountry ?c ;
+     ch:belongsToCategory ?cat .
+  ?c ch:countryName ?country .
+  ?cat ch:categoryName ?cname .
+}
+GROUP BY ?country
+ORDER BY ?country

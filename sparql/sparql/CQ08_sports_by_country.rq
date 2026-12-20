@@ -1,0 +1,16 @@
+# CQ8: Which sportspeople and sports teams represent a given country? (change "France")
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?type ?name
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?c ch:countryName ?cn .
+  FILTER (STR(?cn) = "France")
+  ?a ch:representsCountry ?c ;
+     ch:artifactName ?name ;
+     a ?type .
+  FILTER (?type IN (ch:Sportsperson, ch:SportsTeam))
+}
+ORDER BY ?type ?name
+LIMIT 50

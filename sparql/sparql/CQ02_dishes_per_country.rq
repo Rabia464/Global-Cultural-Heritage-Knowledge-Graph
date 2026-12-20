@@ -1,0 +1,14 @@
+# CQ2: Which dishes are recorded for each country?
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?country ?dish
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?d a ch:Dish ;
+     ch:artifactName ?dish ;
+     ch:associatedWithCountry ?c .
+  ?c ch:countryName ?country .
+}
+ORDER BY ?country ?dish
+LIMIT 100

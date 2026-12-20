@@ -1,0 +1,14 @@
+# CQ5: How many artifacts does each country have per category?
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?country ?category (COUNT(?a) AS ?total)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?a ch:associatedWithCountry ?c ;
+     ch:belongsToCategory ?cat .
+  ?c ch:countryName ?country .
+  ?cat ch:categoryName ?category .
+}
+GROUP BY ?country ?category
+ORDER BY ?country ?category

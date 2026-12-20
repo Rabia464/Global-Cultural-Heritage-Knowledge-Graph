@@ -1,0 +1,8 @@
+# CQ11 (run directly on the DBpedia endpoint https://dbpedia.org/sparql ): English abstract of each historical event that our graph links to DBpedia.
+# The DBpedia resources below are the owl:sameAs targets stored in our graph for the confirmed historical events.
+PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT ?dbp (SUBSTR(STR(?abstract), 1, 250) AS ?description)
+WHERE {
+  VALUES ?dbp { <http://dbpedia.org/resource/2016_Accra_floods> <http://dbpedia.org/resource/Ethiopia_Scout_Association> <http://dbpedia.org/resource/Free_Access_to_Law_Movement> <http://dbpedia.org/resource/German_Youth_Movement> <http://dbpedia.org/resource/S%C3%A3o_Paulo_Revolt_of_1924> <http://dbpedia.org/resource/Scouts_Australia> }
+  ?dbp dbo:abstract ?abstract . FILTER (LANG(?abstract) = "en")
+}

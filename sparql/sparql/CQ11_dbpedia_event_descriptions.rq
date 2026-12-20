@@ -1,0 +1,20 @@
+# CQ11: Short DBpedia description of each linked historical event (federated query to DBpedia)
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT ?country ?event (SUBSTR(STR(?abstract), 1, 250) AS ?description)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?a a ch:HistoricalEvent ;
+     ch:artifactName ?event ;
+     ch:associatedWithCountry ?c ;
+     owl:sameAs ?dbp .
+  ?c ch:countryName ?country .
+  FILTER (STRSTARTS(STR(?dbp), "http://dbpedia.org/resource/"))
+  SERVICE <https://dbpedia.org/sparql> {
+    ?dbp dbo:abstract ?abstract . FILTER (LANG(?abstract) = "en")
+  }
+}
+ORDER BY ?country

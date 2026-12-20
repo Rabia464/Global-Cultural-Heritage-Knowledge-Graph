@@ -1,0 +1,15 @@
+# CQ7: Which artifacts are associated with more than one country?
+PREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?artifact (COUNT(DISTINCT ?c) AS ?numCountries)
+       (GROUP_CONCAT(DISTINCT ?country; separator=", ") AS ?countries)
+FROM <http://www.ontotext.com/disable-sameAs>
+WHERE {
+  ?a ch:artifactName ?artifact ;
+     ch:associatedWithCountry ?c .
+  ?c ch:countryName ?country .
+}
+GROUP BY ?a ?artifact
+HAVING (COUNT(DISTINCT ?c) > 1)
+ORDER BY DESC(?numCountries) ?artifact
