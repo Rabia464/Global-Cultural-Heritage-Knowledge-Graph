@@ -5,6 +5,7 @@ import {
   Share2,
   TerminalSquare,
   BookOpen,
+  PlayCircle,
   Loader2,
   AlertTriangle,
 } from 'lucide-react';
@@ -21,10 +22,12 @@ import { ExplorerView, type ExplorerFilters } from './components/ExplorerView';
 import { GraphView } from './components/GraphView';
 import { SparqlView } from './components/SparqlView';
 import { OntologyView } from './components/OntologyView';
+import { ExplainerVideoView } from './components/ExplainerVideoView';
 import { ArtifactDrawer } from './components/ArtifactDrawer';
 
 const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Overview', icon: Compass },
+  { id: 'explainer', label: 'Video Explainer', icon: PlayCircle },
   { id: 'explorer', label: 'Explorer', icon: Search },
   { id: 'graph', label: 'Graph', icon: Share2 },
   { id: 'sparql', label: 'SPARQL', icon: TerminalSquare },
@@ -222,6 +225,8 @@ export default function App() {
         )}
 
         {tab === 'ontology' && <OntologyView ontology={ontology} />}
+
+        {tab === 'explainer' && <ExplainerVideoView />}
       </main>
 
       {/* Footer */}

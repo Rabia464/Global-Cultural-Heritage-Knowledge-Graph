@@ -81,4 +81,4 @@ export interface SparqlQueryItem {
   sparql: string;
 }
 
-export type TabId = 'overview' | 'explorer' | 'graph' | 'sparql' | 'ontology';
+export type TabId = 'overview' | 'explorer' | 'graph' | 'sparql' | 'ontology' | 'explainer';
