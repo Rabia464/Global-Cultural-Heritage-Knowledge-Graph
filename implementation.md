@@ -1,27 +1,59 @@
-# Implementation notes: Global Cultural Heritage Knowledge Graph
+# Implementation notes
 
-Team: Rabiah Ashraf (2024527), Emaan Swati (2024156). Course: AI311 Knowledge Representation and Problem Solving, Fall 2026.
+**Team** Rabiah Ashraf (2024527) and Emaan Swati (2024156)
+
+**Course** AI311 Knowledge Representation and Problem Solving, Fall 2026
 
 ## 1. Source data
-The dataset is SCALE (Google Research), cloned from `google-research-datasets/SCALE-Cultural-Data` into `dataset/original/`. It holds seven Excel workbooks (one per cultural aspect) with one sheet per country (29 countries). Each sheet has an `Item` column (English name) and, for most countries, a `Translation` column. There are 18,870 records. The licence is Apache 2.0, stated in the data card. The paper and the data card show that SCALE was seeded from Wikidata and expanded with a language model, so links to Wikidata and DBpedia are not treated as independent validation.
 
-## 2. Cleaning (`python/clean_dataset.py`)
-The sheets are combined into one table (`dataset/cleaned_scale.csv`, 18,869 records). Unicode and whitespace are normalised, country names are standardised (UAE, USA), ISO codes are added, and every record gets a stable identifier built from country, aspect and source row. One record without an English name was excluded (`dataset/removed_records.csv`). No exact duplicates were found. Records with similar names, items shared across countries, and translations identical to the English name are flagged, not deleted.
+The project uses SCALE from Google Research. The original files are stored in `dataset/original/SCALE-Cultural-Data/`. The seven workbooks contain 203 country sheets and 18,870 records. Original counts are cuisine 2,817, clothing and accessories 2,573, holidays and festivals 1,954, landmarks 2,900, historical events 2,826, sports people 2,900 and sports teams 2,900. Each sheet has an Item column and may have a Translation column. The files have no source identifiers or descriptions. The revised proposal identifies the release as version 1.0, updated August 2025.
 
-## 3. Ontology (`ontology/cultural_heritage_tbox.owl`)
-The ontology has 21 classes, 9 object properties and 8 datatype properties, built in Protégé/WebProtégé and checked with HermiT. The restrictions are: enumerations for CulturalCategory (7 individuals) and Continent (6), unions for FestivalOrHoliday, ClothingItem and SportsArtifact, the complement NonSportsArtifact, the intersection AsianArtifact, the cardinality restriction SharedArtifact (`associatedWithCountry min 2`), functional `belongsToCategory` and `partOfContinent`, inverse-functional `describesArtifact`, and three country sub-properties with range restrictions. The artifact subclasses are pairwise disjoint (except Festival and Holiday), which is what lets the reasoner infer NonSportsArtifact.
+The included data card states Apache License 2.0. The source paper is Stepanyan et al., “Scaling Cultural Resources for Improving Generative Models,” [arXiv:2510.25167](https://arxiv.org/abs/2510.25167). The dataset draws on sources including Wikidata, which limits the independence of external validation.
 
-## 4. Conversion to RDF (`python/csv_to_rdf.py`, output `rdf/cultural_data.ttl`)
-Each record becomes one artifact and one SourceRecord (`describesArtifact` is inverse-functional, so an artifact can have only one source record). Records of type festival/holiday and clothing are typed with the union classes because SCALE does not separate them. Cuisine, clothing and landmark items that carry the same name in several countries are merged into one artifact with several countries (34 merged artifacts, 4 generic names excluded by hand). Continents follow the UN geoscheme (Armenia in Asia, Russia in Europe). Countries are declared pairwise different so that SharedArtifact can be inferred. The graph holds 18,823 artifacts, 18,823 source records and 190,240 data triples.
+## 2. Cleaning
 
-## 5. GraphDB
-The ontology and `rdf/cultural_data.ttl` were imported into a GraphDB Free repository named `cultural-heritage` (190,638 explicit statements, 57,102 inferred by the repository ruleset; ruleset: _fill in the name from Setup > Repositories_). GraphDB's rules do not classify unions, complements or cardinalities, so those are demonstrated with HermiT in Protégé on the hand-annotated individuals, and the SPARQL queries compute the corresponding sets explicitly.
+`python/clean_dataset.py` combines the sheets, normalizes Unicode and whitespace, standardizes country names and adds ISO codes and stable record IDs. It excludes one record missing an English item name. The cleaned CSV contains 18,869 records. Similar names, cross-country occurrences and identical translations are flagged for review. The source file, sheet and row are retained for provenance. The cleaning log and removed record are in `dataset/`.
 
-## 6. External links (`python/external_links.py`)
-Countries are linked to Wikidata, GeoNames and DBpedia by ISO code (29 of 29 matched; `rdf/external_links.ttl`). Artifacts were linked from a sample: Wikidata candidates with an exactly matching label were reviewed against their descriptions, 27 were confirmed, and 16 of them have an English Wikipedia page that gives a DBpedia link (`rdf/external_links_artifacts.ttl`). A random sample of 30 items per category shows exact-label hit rates between 57 and 87 per cent, higher for the first 20 items of each list (24 of 25) than for later ones (64 of 95). A label hit is not a confirmed match: only 27 of 40 reviewed hits were confirmed. `owl:sameAs` is written only for verified matches.
+## 3. Ontology
 
-## 7. Queries (`sparql/`)
-The twelve competency questions are implemented as SPARQL files. CQ10 and CQ11 are federated queries to Wikidata and DBpedia; _state here whether the SERVICE calls worked from GraphDB or whether the equivalent queries were run directly on the public endpoints_. Because of `owl:sameAs`, count queries use `FROM <http://www.ontotext.com/disable-sameAs>` so linked aliases are not counted twice.
+`ontology/cultural_heritage_tbox.owl` contains 21 named classes, 9 object properties and 8 datatype properties. CulturalCategory and Continent use enumerations. FestivalOrHoliday, ClothingItem and SportsArtifact use unions. NonSportsArtifact uses a complement, AsianArtifact an intersection, and SharedArtifact a minimum cardinality of two associated countries.
+
+The schema declares belongsToCategory and partOfContinent functional, describesArtifact inverse-functional, and three country sub-properties with country ranges. The schema includes the individuals required by its enumerations. The ontology and data share the namespace `http://www.semanticweb.org/rabia/cultural-heritage#`. The separate `cultural_heritage_with_individuals.owl` file contains hand-annotated examples for reasoning tests.
+
+## 4. RDF conversion
+
+`python/csv_to_rdf.py` produces `rdf/cultural_data.ttl`. Selected cuisine, clothing and landmark records with identical names across countries are merged, with four exclusions in the script. A merged artifact has multiple country links and a source record listing the original rows. Other records receive individual artifacts and source records.
+
+The output contains 190,240 triples, 18,823 artifacts and 18,823 source records. There are 34 artifacts linked to more than one country and 18,869 artifact-country associations. Country-to-continent assignments follow the project's UN geoscheme mapping.
+
+nativeName is an xsd:string without a language tag because the source does not specify translation languages. sourceReference stores the file, sheet and row as an xsd:string. The cultural data file contains 9,924 nativeName values and no description values. Wikidata IDs are stored in the external-link files where available.
+
+SCALE does not reliably distinguish festivals from holidays or garments from accessories. The conversion therefore uses the corresponding union classes.
+
+## 5. GraphDB and reasoning
+
+The saved GraphDB repository screenshot shows 190,638 explicit and 57,102 inferred statements in the cultural-heritage repository. The repository ruleset name is not recorded in the available documentation.
+
+The OWL schema defines the classes used for reasoning. The hand-annotated ontology and two negative test files are provided for HermiT testing in Protégé. See `testing.md` for the distinction between expected results and recorded evidence.
+
+## 6. External links
+
+The stored country links contain 29 links each to Wikidata, DBpedia and GeoNames. Country matching uses ISO codes, with DBpedia resource names derived from English Wikipedia sitelinks.
+
+The artifact link file contains 27 Wikidata and 16 DBpedia links. Candidate review and category statistics are stored in `rdf/artifact_link_candidates.csv` and `rdf/link_match_stats.csv`. Exact label matches were reviewed for identity, but some historical-event candidates describe organizations or movements. These links should be interpreted with that limitation.
+
+A separate sample of 30 records per tested category reports exact-label hits of 25 for landmarks, 17 for historical events, 20 for cuisine and 26 for sportspeople. These are search hit counts and do not establish identity.
+
+## 7. Competency queries
+
+The twelve query files are in `sparql/sparql/`. CQ10 and CQ11 include SERVICE calls to Wikidata and DBpedia. Direct-endpoint alternatives are also provided in `sparql/`. Direct endpoint results are recorded in `testing.md`. A temporary GraphDB repository executed both SERVICE queries. CQ11 returned no descriptions. The local queries were run from Python during verification using RDFLib. No reusable Python query runner is included in the repository.
+
+CQ9 currently returns artifact counts by Asian country. CQ12 calculates sports and non-sports groups using the asserted sportsperson and team types. The query results and OWL reasoning evidence are documented separately in `testing.md`.
 
 ## 8. Limitations
-The Festival/Holiday and Garment/Accessory distinctions are not in the data. Only a sample of artifacts is linked externally. Label matching is unreliable for personal names. Reasoning over all 18,823 individuals was not attempted; the defined classes are tested on 24 hand-annotated individuals.
+
+The graph reflects SCALE's coverage and naming choices. Identical labels can refer to different entities, and merging can conflate them. External artifact links cover a sample of the graph and require careful interpretation. Full-graph OWL reasoning has not been documented. The hand-annotated test files provide a smaller basis for checking the definitions.
+
+## 9. Proposal evidence
+
+The revised proposal describes SCALE as tabular data with no supplied RDF serialization. The repository contains the original workbooks and data card. Screenshots of the three proposed discovery checks (LOD Cloud, Google Dataset Search and a SCALE endpoint or RDF dump search) are not present in the saved evidence.
