@@ -1,0 +1,324 @@
+{
+  "namespace": "http://www.semanticweb.org/rabia/cultural-heritage#",
+  "classes": [
+    {
+      "id": "Accessory",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A clothing accessory."
+    },
+    {
+      "id": "AsianArtifact",
+      "subClassOf": [],
+      "comment": "Artifact associated with an Asian country. Defined later."
+    },
+    {
+      "id": "ClothingItem",
+      "subClassOf": [],
+      "comment": "Garment or Accessory (SCALE does not separate them). Defined later."
+    },
+    {
+      "id": "Continent",
+      "subClassOf": [],
+      "comment": "A continent a country belongs to."
+    },
+    {
+      "id": "Country",
+      "subClassOf": [],
+      "comment": "A country covered by the SCALE dataset."
+    },
+    {
+      "id": "CulturalArtifact",
+      "subClassOf": [],
+      "comment": "A culturally salient item associated with a country."
+    },
+    {
+      "id": "CulturalCategory",
+      "subClassOf": [],
+      "comment": "One of the 7 SCALE cultural aspects."
+    },
+    {
+      "id": "Dataset",
+      "subClassOf": [],
+      "comment": "A source dataset (SCALE)."
+    },
+    {
+      "id": "Dish",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A dish from the cuisine category."
+    },
+    {
+      "id": "Festival",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A festival."
+    },
+    {
+      "id": "FestivalOrHoliday",
+      "subClassOf": [],
+      "comment": "Festival or Holiday (SCALE does not separate them). Defined later."
+    },
+    {
+      "id": "Garment",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A garment."
+    },
+    {
+      "id": "HistoricalEvent",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A historical event."
+    },
+    {
+      "id": "Holiday",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A holiday."
+    },
+    {
+      "id": "Landmark",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A landmark."
+    },
+    {
+      "id": "NonSportsArtifact",
+      "subClassOf": [],
+      "comment": "Complement of SportsArtifact. Defined later."
+    },
+    {
+      "id": "SharedArtifact",
+      "subClassOf": [],
+      "comment": "Artifact associated with more than one country. Defined later."
+    },
+    {
+      "id": "SourceRecord",
+      "subClassOf": [],
+      "comment": "A row of the original SCALE data, kept for provenance."
+    },
+    {
+      "id": "SportsArtifact",
+      "subClassOf": [],
+      "comment": "Sportsperson or SportsTeam. Defined later."
+    },
+    {
+      "id": "SportsTeam",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A sports team."
+    },
+    {
+      "id": "Sportsperson",
+      "subClassOf": [
+        "CulturalArtifact"
+      ],
+      "comment": "A sportsperson."
+    }
+  ],
+  "objectProperties": [
+    {
+      "id": "associatedWithCountry",
+      "domain": [
+        "CulturalArtifact"
+      ],
+      "range": [
+        "Country"
+      ],
+      "subPropertyOf": [],
+      "functional": false,
+      "inverseFunctional": false
+    },
+    {
+      "id": "belongsToCategory",
+      "domain": [
+        "CulturalArtifact"
+      ],
+      "range": [
+        "CulturalCategory"
+      ],
+      "subPropertyOf": [],
+      "functional": true,
+      "inverseFunctional": false
+    },
+    {
+      "id": "celebratedIn",
+      "domain": [
+        "FestivalOrHoliday"
+      ],
+      "range": [
+        "Country"
+      ],
+      "subPropertyOf": [
+        "associatedWithCountry"
+      ],
+      "functional": false,
+      "inverseFunctional": false
+    },
+    {
+      "id": "describesArtifact",
+      "domain": [
+        "SourceRecord"
+      ],
+      "range": [
+        "CulturalArtifact"
+      ],
+      "subPropertyOf": [],
+      "functional": false,
+      "inverseFunctional": true
+    },
+    {
+      "id": "hasArtifact",
+      "domain": [
+        "Country"
+      ],
+      "range": [
+        "CulturalArtifact"
+      ],
+      "subPropertyOf": [],
+      "functional": false,
+      "inverseFunctional": false
+    },
+    {
+      "id": "locatedInCountry",
+      "domain": [
+        "Landmark"
+      ],
+      "range": [
+        "Country"
+      ],
+      "subPropertyOf": [
+        "associatedWithCountry"
+      ],
+      "functional": false,
+      "inverseFunctional": false
+    },
+    {
+      "id": "partOfContinent",
+      "domain": [
+        "Country"
+      ],
+      "range": [
+        "Continent"
+      ],
+      "subPropertyOf": [],
+      "functional": true,
+      "inverseFunctional": false
+    },
+    {
+      "id": "partOfDataset",
+      "domain": [
+        "SourceRecord"
+      ],
+      "range": [
+        "Dataset"
+      ],
+      "subPropertyOf": [],
+      "functional": false,
+      "inverseFunctional": false
+    },
+    {
+      "id": "representsCountry",
+      "domain": [
+        "SportsArtifact"
+      ],
+      "range": [
+        "Country"
+      ],
+      "subPropertyOf": [
+        "associatedWithCountry"
+      ],
+      "functional": false,
+      "inverseFunctional": false
+    }
+  ],
+  "datatypeProperties": [
+    {
+      "id": "artifactName",
+      "domain": [
+        "CulturalArtifact"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "categoryName",
+      "domain": [
+        "CulturalCategory"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "countryName",
+      "domain": [
+        "Country"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "description",
+      "domain": [
+        "CulturalArtifact"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "isoCountryCode",
+      "domain": [
+        "Country"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "nativeName",
+      "domain": [
+        "CulturalArtifact"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "sourceReference",
+      "domain": [
+        "SourceRecord"
+      ],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    },
+    {
+      "id": "wikidataId",
+      "domain": [],
+      "range": [
+        "string"
+      ],
+      "functional": false
+    }
+  ]
+}

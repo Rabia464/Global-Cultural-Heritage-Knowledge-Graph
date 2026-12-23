@@ -1,0 +1,640 @@
+[
+  {
+    "id": "country_AR",
+    "iso": "AR",
+    "name": "Argentina",
+    "continent": "south_america",
+    "artifactCount": 644,
+    "categoryCounts": {
+      "holidays_and_festivals": 54,
+      "clothing_and_accessories": 90,
+      "cuisine": 100,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q414",
+    "sameAs": [
+      "http://dbpedia.org/resource/Argentina",
+      "http://www.wikidata.org/entity/Q414",
+      "https://sws.geonames.org/3865483/"
+    ]
+  },
+  {
+    "id": "country_AM",
+    "iso": "AM",
+    "name": "Armenia",
+    "continent": "asia",
+    "artifactCount": 639,
+    "categoryCounts": {
+      "holidays_and_festivals": 59,
+      "clothing_and_accessories": 88,
+      "cuisine": 100,
+      "historical_events": 92,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q399",
+    "sameAs": [
+      "http://dbpedia.org/resource/Armenia",
+      "http://www.wikidata.org/entity/Q399",
+      "https://sws.geonames.org/174982/"
+    ]
+  },
+  {
+    "id": "country_AU",
+    "iso": "AU",
+    "name": "Australia",
+    "continent": "oceania",
+    "artifactCount": 670,
+    "categoryCounts": {
+      "holidays_and_festivals": 91,
+      "historical_events": 95,
+      "clothing_and_accessories": 84,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q408",
+    "sameAs": [
+      "http://dbpedia.org/resource/Australia",
+      "http://www.wikidata.org/entity/Q408",
+      "https://sws.geonames.org/2077456/"
+    ]
+  },
+  {
+    "id": "country_BR",
+    "iso": "BR",
+    "name": "Brazil",
+    "continent": "south_america",
+    "artifactCount": 699,
+    "categoryCounts": {
+      "holidays_and_festivals": 99,
+      "historical_events": 100,
+      "clothing_and_accessories": 100,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q155",
+    "sameAs": [
+      "http://dbpedia.org/resource/Brazil",
+      "http://www.wikidata.org/entity/Q155",
+      "https://sws.geonames.org/3469034/"
+    ]
+  },
+  {
+    "id": "country_CA",
+    "iso": "CA",
+    "name": "Canada",
+    "continent": "north_america",
+    "artifactCount": 616,
+    "categoryCounts": {
+      "historical_events": 100,
+      "holidays_and_festivals": 49,
+      "clothing_and_accessories": 67,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q16",
+    "sameAs": [
+      "http://dbpedia.org/resource/Canada",
+      "http://www.wikidata.org/entity/Q16",
+      "https://sws.geonames.org/6251999/"
+    ]
+  },
+  {
+    "id": "country_CN",
+    "iso": "CN",
+    "name": "China",
+    "continent": "asia",
+    "artifactCount": 650,
+    "categoryCounts": {
+      "holidays_and_festivals": 64,
+      "clothing_and_accessories": 86,
+      "cuisine": 100,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q148",
+    "sameAs": [
+      "http://dbpedia.org/resource/China",
+      "http://www.wikidata.org/entity/Q148",
+      "https://sws.geonames.org/1814991/"
+    ]
+  },
+  {
+    "id": "country_CO",
+    "iso": "CO",
+    "name": "Colombia",
+    "continent": "south_america",
+    "artifactCount": 669,
+    "categoryCounts": {
+      "holidays_and_festivals": 80,
+      "clothing_and_accessories": 89,
+      "cuisine": 100,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q739",
+    "sameAs": [
+      "http://dbpedia.org/resource/Colombia",
+      "http://www.wikidata.org/entity/Q739",
+      "https://sws.geonames.org/3686110/"
+    ]
+  },
+  {
+    "id": "country_ET",
+    "iso": "ET",
+    "name": "Ethiopia",
+    "continent": "africa",
+    "artifactCount": 582,
+    "categoryCounts": {
+      "landmarks": 100,
+      "clothing_and_accessories": 69,
+      "cuisine": 89,
+      "historical_events": 76,
+      "holidays_and_festivals": 48,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q115",
+    "sameAs": [
+      "http://dbpedia.org/resource/Ethiopia",
+      "http://www.wikidata.org/entity/Q115",
+      "https://sws.geonames.org/337996/"
+    ]
+  },
+  {
+    "id": "country_FR",
+    "iso": "FR",
+    "name": "France",
+    "continent": "europe",
+    "artifactCount": 676,
+    "categoryCounts": {
+      "historical_events": 100,
+      "holidays_and_festivals": 76,
+      "clothing_and_accessories": 100,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q142",
+    "sameAs": [
+      "http://dbpedia.org/resource/France",
+      "http://www.wikidata.org/entity/Q142",
+      "https://sws.geonames.org/3017382/"
+    ]
+  },
+  {
+    "id": "country_DE",
+    "iso": "DE",
+    "name": "Germany",
+    "continent": "europe",
+    "artifactCount": 688,
+    "categoryCounts": {
+      "holidays_and_festivals": 88,
+      "historical_events": 100,
+      "clothing_and_accessories": 100,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q183",
+    "sameAs": [
+      "http://dbpedia.org/resource/Germany",
+      "http://www.wikidata.org/entity/Q183",
+      "https://sws.geonames.org/2921044/"
+    ]
+  },
+  {
+    "id": "country_GH",
+    "iso": "GH",
+    "name": "Ghana",
+    "continent": "africa",
+    "artifactCount": 615,
+    "categoryCounts": {
+      "holidays_and_festivals": 64,
+      "clothing_and_accessories": 71,
+      "cuisine": 95,
+      "historical_events": 85,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q117",
+    "sameAs": [
+      "http://dbpedia.org/resource/Ghana",
+      "http://www.wikidata.org/entity/Q117",
+      "https://sws.geonames.org/2300660/"
+    ]
+  },
+  {
+    "id": "country_GR",
+    "iso": "GR",
+    "name": "Greece",
+    "continent": "europe",
+    "artifactCount": 667,
+    "categoryCounts": {
+      "historical_events": 100,
+      "holidays_and_festivals": 79,
+      "clothing_and_accessories": 88,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q41",
+    "sameAs": [
+      "http://dbpedia.org/resource/Greece",
+      "http://www.wikidata.org/entity/Q41",
+      "https://sws.geonames.org/390903/"
+    ]
+  },
+  {
+    "id": "country_IN",
+    "iso": "IN",
+    "name": "India",
+    "continent": "asia",
+    "artifactCount": 695,
+    "categoryCounts": {
+      "holidays_and_festivals": 100,
+      "historical_events": 100,
+      "clothing_and_accessories": 95,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q668",
+    "sameAs": [
+      "http://dbpedia.org/resource/India",
+      "http://www.wikidata.org/entity/Q668",
+      "https://sws.geonames.org/1269750/"
+    ]
+  },
+  {
+    "id": "country_ID",
+    "iso": "ID",
+    "name": "Indonesia",
+    "continent": "asia",
+    "artifactCount": 611,
+    "categoryCounts": {
+      "holidays_and_festivals": 12,
+      "clothing_and_accessories": 100,
+      "cuisine": 99,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q252",
+    "sameAs": [
+      "http://dbpedia.org/resource/Indonesia",
+      "http://www.wikidata.org/entity/Q252",
+      "https://sws.geonames.org/1643084/"
+    ]
+  },
+  {
+    "id": "country_IR",
+    "iso": "IR",
+    "name": "Iran",
+    "continent": "asia",
+    "artifactCount": 657,
+    "categoryCounts": {
+      "holidays_and_festivals": 70,
+      "clothing_and_accessories": 88,
+      "cuisine": 99,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q794",
+    "sameAs": [
+      "http://dbpedia.org/resource/Iran",
+      "http://www.wikidata.org/entity/Q794",
+      "https://sws.geonames.org/130758/"
+    ]
+  },
+  {
+    "id": "country_IT",
+    "iso": "IT",
+    "name": "Italy",
+    "continent": "europe",
+    "artifactCount": 684,
+    "categoryCounts": {
+      "holidays_and_festivals": 94,
+      "historical_events": 100,
+      "clothing_and_accessories": 90,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q38",
+    "sameAs": [
+      "http://dbpedia.org/resource/Italy",
+      "http://www.wikidata.org/entity/Q38",
+      "https://sws.geonames.org/3175395/"
+    ]
+  },
+  {
+    "id": "country_JP",
+    "iso": "JP",
+    "name": "Japan",
+    "continent": "asia",
+    "artifactCount": 667,
+    "categoryCounts": {
+      "holidays_and_festivals": 68,
+      "clothing_and_accessories": 99,
+      "cuisine": 100,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q17",
+    "sameAs": [
+      "http://dbpedia.org/resource/Japan",
+      "http://www.wikidata.org/entity/Q17",
+      "https://sws.geonames.org/1861060/"
+    ]
+  },
+  {
+    "id": "country_MX",
+    "iso": "MX",
+    "name": "Mexico",
+    "continent": "north_america",
+    "artifactCount": 659,
+    "categoryCounts": {
+      "holidays_and_festivals": 60,
+      "historical_events": 100,
+      "clothing_and_accessories": 100,
+      "cuisine": 99,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q96",
+    "sameAs": [
+      "http://dbpedia.org/resource/Mexico",
+      "http://www.wikidata.org/entity/Q96",
+      "https://sws.geonames.org/3996063/"
+    ]
+  },
+  {
+    "id": "country_MA",
+    "iso": "MA",
+    "name": "Morocco",
+    "continent": "africa",
+    "artifactCount": 589,
+    "categoryCounts": {
+      "holidays_and_festivals": 15,
+      "clothing_and_accessories": 91,
+      "cuisine": 88,
+      "historical_events": 95,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q1028",
+    "sameAs": [
+      "http://dbpedia.org/resource/Morocco",
+      "http://www.wikidata.org/entity/Q1028",
+      "https://sws.geonames.org/2542007/"
+    ]
+  },
+  {
+    "id": "country_NG",
+    "iso": "NG",
+    "name": "Nigeria",
+    "continent": "africa",
+    "artifactCount": 665,
+    "categoryCounts": {
+      "holidays_and_festivals": 77,
+      "historical_events": 99,
+      "clothing_and_accessories": 89,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q1033",
+    "sameAs": [
+      "http://dbpedia.org/resource/Nigeria",
+      "http://www.wikidata.org/entity/Q1033",
+      "https://sws.geonames.org/2328926/"
+    ]
+  },
+  {
+    "id": "country_PE",
+    "iso": "PE",
+    "name": "Peru",
+    "continent": "south_america",
+    "artifactCount": 670,
+    "categoryCounts": {
+      "landmarks": 100,
+      "holidays_and_festivals": 80,
+      "historical_events": 100,
+      "cuisine": 100,
+      "clothing_and_accessories": 90,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q419",
+    "sameAs": [
+      "http://dbpedia.org/resource/Peru",
+      "http://www.wikidata.org/entity/Q419",
+      "https://sws.geonames.org/3932488/"
+    ]
+  },
+  {
+    "id": "country_PT",
+    "iso": "PT",
+    "name": "Portugal",
+    "continent": "europe",
+    "artifactCount": 638,
+    "categoryCounts": {
+      "holidays_and_festivals": 50,
+      "historical_events": 100,
+      "clothing_and_accessories": 88,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q45",
+    "sameAs": [
+      "http://dbpedia.org/resource/Portugal",
+      "http://www.wikidata.org/entity/Q45",
+      "https://sws.geonames.org/2264397/"
+    ]
+  },
+  {
+    "id": "country_RU",
+    "iso": "RU",
+    "name": "Russia",
+    "continent": "europe",
+    "artifactCount": 656,
+    "categoryCounts": {
+      "holidays_and_festivals": 100,
+      "historical_events": 100,
+      "clothing_and_accessories": 79,
+      "cuisine": 77,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q159",
+    "sameAs": [
+      "http://dbpedia.org/resource/Russia",
+      "http://www.wikidata.org/entity/Q159",
+      "https://sws.geonames.org/2017370/"
+    ]
+  },
+  {
+    "id": "country_ZA",
+    "iso": "ZA",
+    "name": "South Africa",
+    "continent": "africa",
+    "artifactCount": 630,
+    "categoryCounts": {
+      "historical_events": 100,
+      "holidays_and_festivals": 57,
+      "clothing_and_accessories": 83,
+      "cuisine": 90,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q258",
+    "sameAs": [
+      "http://dbpedia.org/resource/South_Africa",
+      "http://www.wikidata.org/entity/Q258",
+      "https://sws.geonames.org/953987/"
+    ]
+  },
+  {
+    "id": "country_KR",
+    "iso": "KR",
+    "name": "South Korea",
+    "continent": "asia",
+    "artifactCount": 612,
+    "categoryCounts": {
+      "holidays_and_festivals": 38,
+      "historical_events": 100,
+      "clothing_and_accessories": 82,
+      "cuisine": 92,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q884",
+    "sameAs": [
+      "http://dbpedia.org/resource/South_Korea",
+      "http://www.wikidata.org/entity/Q884",
+      "https://sws.geonames.org/1835841/"
+    ]
+  },
+  {
+    "id": "country_ES",
+    "iso": "ES",
+    "name": "Spain",
+    "continent": "europe",
+    "artifactCount": 700,
+    "categoryCounts": {
+      "holidays_and_festivals": 100,
+      "clothing_and_accessories": 100,
+      "cuisine": 100,
+      "historical_events": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q29",
+    "sameAs": [
+      "http://dbpedia.org/resource/Spain",
+      "http://www.wikidata.org/entity/Q29",
+      "https://sws.geonames.org/2510769/"
+    ]
+  },
+  {
+    "id": "country_TH",
+    "iso": "TH",
+    "name": "Thailand",
+    "continent": "asia",
+    "artifactCount": 644,
+    "categoryCounts": {
+      "holidays_and_festivals": 69,
+      "historical_events": 94,
+      "clothing_and_accessories": 81,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q869",
+    "sameAs": [
+      "http://dbpedia.org/resource/Thailand",
+      "http://www.wikidata.org/entity/Q869",
+      "https://sws.geonames.org/1605651/"
+    ]
+  },
+  {
+    "id": "country_AE",
+    "iso": "AE",
+    "name": "United Arab Emirates",
+    "continent": "asia",
+    "artifactCount": 581,
+    "categoryCounts": {
+      "clothing_and_accessories": 90,
+      "cuisine": 88,
+      "historical_events": 90,
+      "holidays_and_festivals": 13,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q878",
+    "sameAs": [
+      "http://dbpedia.org/resource/United_Arab_Emirates",
+      "http://www.wikidata.org/entity/Q878",
+      "https://sws.geonames.org/290557/"
+    ]
+  },
+  {
+    "id": "country_US",
+    "iso": "US",
+    "name": "United States",
+    "continent": "north_america",
+    "artifactCount": 696,
+    "categoryCounts": {
+      "holidays_and_festivals": 100,
+      "historical_events": 100,
+      "clothing_and_accessories": 96,
+      "cuisine": 100,
+      "landmarks": 100,
+      "sports_people": 100,
+      "sports_teams": 100
+    },
+    "wikidataId": "Q30",
+    "sameAs": [
+      "http://dbpedia.org/resource/United_States",
+      "http://www.wikidata.org/entity/Q30",
+      "https://sws.geonames.org/6252001/"
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "CQ01_country_artifacts",
+    "code": "CQ01",
+    "title": "CQ1: Which cultural artifacts are associated with a given country? (change \"Japan\")",
+    "file": "sparql/sparql/CQ01_country_artifacts.rq",
+    "federated": false,
+    "sparql": "# CQ1: Which cultural artifacts are associated with a given country? (change \"Japan\")\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?category ?artifact\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?c ch:countryName ?cn .\n  FILTER (STR(?cn) = \"Japan\")\n  ?a ch:associatedWithCountry ?c ;\n     ch:artifactName ?artifact ;\n     ch:belongsToCategory ?cat .\n  ?cat ch:categoryName ?category .\n}\nORDER BY ?category ?artifact\nLIMIT 50\n"
+  },
+  {
+    "id": "CQ02_dishes_per_country",
+    "code": "CQ02",
+    "title": "CQ2: Which dishes are recorded for each country?",
+    "file": "sparql/sparql/CQ02_dishes_per_country.rq",
+    "federated": false,
+    "sparql": "# CQ2: Which dishes are recorded for each country?\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?country ?dish\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?d a ch:Dish ;\n     ch:artifactName ?dish ;\n     ch:associatedWithCountry ?c .\n  ?c ch:countryName ?country .\n}\nORDER BY ?country ?dish\nLIMIT 100\n"
+  },
+  {
+    "id": "CQ03_festivals_holidays",
+    "code": "CQ03",
+    "title": "CQ3: Which festivals and holidays are recorded for a given country? (change \"Japan\")",
+    "file": "sparql/sparql/CQ03_festivals_holidays.rq",
+    "federated": false,
+    "sparql": "# CQ3: Which festivals and holidays are recorded for a given country? (change \"Japan\")\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?festivalOrHoliday\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?c ch:countryName ?cn .\n  FILTER (STR(?cn) = \"Japan\")\n  ?a a ch:FestivalOrHoliday ;\n     ch:celebratedIn ?c ;\n     ch:artifactName ?festivalOrHoliday .\n}\nORDER BY ?festivalOrHoliday\n"
+  },
+  {
+    "id": "CQ04_categories_per_country",
+    "code": "CQ04",
+    "title": "CQ4: Which cultural categories are represented for each country?",
+    "file": "sparql/sparql/CQ04_categories_per_country.rq",
+    "federated": false,
+    "sparql": "# CQ4: Which cultural categories are represented for each country?\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?country (COUNT(DISTINCT ?cat) AS ?numCategories)\n       (GROUP_CONCAT(DISTINCT ?cname; separator=\", \") AS ?categories)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a ch:associatedWithCountry ?c ;\n     ch:belongsToCategory ?cat .\n  ?c ch:countryName ?country .\n  ?cat ch:categoryName ?cname .\n}\nGROUP BY ?country\nORDER BY ?country\n"
+  },
+  {
+    "id": "CQ05_count_per_country_category",
+    "code": "CQ05",
+    "title": "CQ5: How many artifacts does each country have per category?",
+    "file": "sparql/sparql/CQ05_count_per_country_category.rq",
+    "federated": false,
+    "sparql": "# CQ5: How many artifacts does each country have per category?\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?country ?category (COUNT(?a) AS ?total)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a ch:associatedWithCountry ?c ;\n     ch:belongsToCategory ?cat .\n  ?c ch:countryName ?country .\n  ?cat ch:categoryName ?category .\n}\nGROUP BY ?country ?category\nORDER BY ?country ?category\n"
+  },
+  {
+    "id": "CQ06_cuisine_and_sports_teams",
+    "code": "CQ06",
+    "title": "CQ6: Which countries have artifacts in both the cuisine and the sports team categories?",
+    "file": "sparql/sparql/CQ06_cuisine_and_sports_teams.rq",
+    "federated": false,
+    "sparql": "# CQ6: Which countries have artifacts in both the cuisine and the sports team categories?\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?country\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?c a ch:Country ; ch:countryName ?country .\n  FILTER EXISTS { ?d ch:associatedWithCountry ?c ; ch:belongsToCategory ch:cat_cuisine }\n  FILTER EXISTS { ?t ch:associatedWithCountry ?c ; ch:belongsToCategory ch:cat_sports_teams }\n}\nORDER BY ?country\n"
+  },
+  {
+    "id": "CQ07_multi_country_artifacts",
+    "code": "CQ07",
+    "title": "CQ7: Which artifacts are associated with more than one country?",
+    "file": "sparql/sparql/CQ07_multi_country_artifacts.rq",
+    "federated": false,
+    "sparql": "# CQ7: Which artifacts are associated with more than one country?\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?artifact (COUNT(DISTINCT ?c) AS ?numCountries)\n       (GROUP_CONCAT(DISTINCT ?country; separator=\", \") AS ?countries)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a ch:artifactName ?artifact ;\n     ch:associatedWithCountry ?c .\n  ?c ch:countryName ?country .\n}\nGROUP BY ?a ?artifact\nHAVING (COUNT(DISTINCT ?c) > 1)\nORDER BY DESC(?numCountries) ?artifact\n"
+  },
+  {
+    "id": "CQ08_sports_by_country",
+    "code": "CQ08",
+    "title": "CQ8: Which sportspeople and sports teams represent a given country? (change \"France\")",
+    "file": "sparql/sparql/CQ08_sports_by_country.rq",
+    "federated": false,
+    "sparql": "# CQ8: Which sportspeople and sports teams represent a given country? (change \"France\")\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?type ?name\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?c ch:countryName ?cn .\n  FILTER (STR(?cn) = \"France\")\n  ?a ch:representsCountry ?c ;\n     ch:artifactName ?name ;\n     a ?type .\n  FILTER (?type IN (ch:Sportsperson, ch:SportsTeam))\n}\nORDER BY ?type ?name\nLIMIT 50\n"
+  },
+  {
+    "id": "CQ09_artifacts_of_a_continent",
+    "code": "CQ09",
+    "title": "CQ9: Which artifacts belong to countries of a given continent? (Asia; counted per country)",
+    "file": "sparql/sparql/CQ09_artifacts_of_a_continent.rq",
+    "federated": false,
+    "sparql": "# CQ9: Which artifacts belong to countries of a given continent? (Asia; counted per country)\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?country (COUNT(?a) AS ?artifacts)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a ch:associatedWithCountry ?c .\n  ?c ch:partOfContinent ch:continent_asia ;\n     ch:countryName ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?artifacts)\n"
+  },
+  {
+    "id": "CQ10_wikidata_country_facts",
+    "code": "CQ10",
+    "title": "CQ10: Capital, population and official language of every country that has landmarks (federated query to Wikidata)",
+    "file": "sparql/sparql/CQ10_wikidata_country_facts.rq",
+    "federated": true,
+    "sparql": "# CQ10: Capital, population and official language of every country that has landmarks (federated query to Wikidata)\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX dbo: <http://dbpedia.org/ontology/>\nSELECT ?country ?capital (MAX(?pop) AS ?population)\n       (GROUP_CONCAT(DISTINCT ?lang; separator=\", \") AS ?officialLanguages)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?c ch:countryName ?country ;\n     ch:wikidataId ?qid .\n  FILTER EXISTS { ?l a ch:Landmark ; ch:locatedInCountry ?c }\n  BIND (IRI(CONCAT(\"http://www.wikidata.org/entity/\", ?qid)) AS ?wd)\n  SERVICE <https://query.wikidata.org/sparql> {\n    ?wd wdt:P36 ?cap ;\n        wdt:P1082 ?pop ;\n        wdt:P37 ?l2 .\n    ?cap rdfs:label ?capital . FILTER (LANG(?capital) = \"en\")\n    ?l2 rdfs:label ?lang . FILTER (LANG(?lang) = \"en\")\n  }\n}\nGROUP BY ?country ?capital\nORDER BY ?country\n"
+  },
+  {
+    "id": "CQ11_dbpedia_event_descriptions",
+    "code": "CQ11",
+    "title": "CQ11: Short DBpedia description of each linked historical event (federated query to DBpedia)",
+    "file": "sparql/sparql/CQ11_dbpedia_event_descriptions.rq",
+    "federated": true,
+    "sparql": "# CQ11: Short DBpedia description of each linked historical event (federated query to DBpedia)\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX dbo: <http://dbpedia.org/ontology/>\nSELECT ?country ?event (SUBSTR(STR(?abstract), 1, 250) AS ?description)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a a ch:HistoricalEvent ;\n     ch:artifactName ?event ;\n     ch:associatedWithCountry ?c ;\n     owl:sameAs ?dbp .\n  ?c ch:countryName ?country .\n  FILTER (STRSTARTS(STR(?dbp), \"http://dbpedia.org/resource/\"))\n  SERVICE <https://dbpedia.org/sparql> {\n    ?dbp dbo:abstract ?abstract . FILTER (LANG(?abstract) = \"en\")\n  }\n}\nORDER BY ?country\n"
+  },
+  {
+    "id": "CQ12_sports_vs_nonsports",
+    "code": "CQ12",
+    "title": "CQ12: Sports / non-sports classification of artifacts (none is asserted as SportsArtifact or NonSportsArtifact)",
+    "file": "sparql/sparql/CQ12_sports_vs_nonsports.rq",
+    "federated": false,
+    "sparql": "# CQ12: Sports / non-sports classification of artifacts (none is asserted as SportsArtifact or NonSportsArtifact)\nPREFIX ch: <http://www.semanticweb.org/rabia/cultural-heritage#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?classification (COUNT(DISTINCT ?a) AS ?artifacts)\nFROM <http://www.ontotext.com/disable-sameAs>\nWHERE {\n  ?a ch:belongsToCategory ?cat .\n  BIND (IF(EXISTS { ?a a ch:Sportsperson } || EXISTS { ?a a ch:SportsTeam },\n           \"SportsArtifact\", \"NonSportsArtifact\") AS ?classification)\n}\nGROUP BY ?classification\n"
+  },
+  {
+    "id": "CQ10_manual_wikidata",
+    "code": "CQ10 (Direct wikidata",
+    "title": "CQ10 (run directly on the Wikidata endpoint https://query.wikidata.org/ ): capital, population and official language of the 29 countries.",
+    "file": "sparql/CQ10_manual_wikidata.rq",
+    "federated": false,
+    "directEndpoint": true,
+    "sparql": "# CQ10 (run directly on the Wikidata endpoint https://query.wikidata.org/ ): capital, population and official language of the 29 countries.\n# The Wikidata identifiers below are the ones stored in our graph (ch:wikidataId, linked with owl:sameAs).\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX wikibase: <http://wikiba.se/ontology#>\nPREFIX bd: <http://www.bigdata.com/rdf#>\nSELECT ?countryLabel ?capitalLabel (MAX(?pop) AS ?population) (GROUP_CONCAT(DISTINCT ?langLabel; separator=\", \") AS ?officialLanguages)\nWHERE {\n  VALUES ?country { wd:Q878 wd:Q399 wd:Q414 wd:Q408 wd:Q155 wd:Q16 wd:Q148 wd:Q739 wd:Q183 wd:Q29 wd:Q115 wd:Q142 wd:Q117 wd:Q41 wd:Q252 wd:Q668 wd:Q794 wd:Q38 wd:Q17 wd:Q884 wd:Q1028 wd:Q96 wd:Q1033 wd:Q419 wd:Q45 wd:Q159 wd:Q869 wd:Q30 wd:Q258 }\n  ?country wdt:P36 ?capital ;\n           wdt:P1082 ?pop ;\n           wdt:P37 ?lang .\n  ?lang rdfs:label ?langLabel . FILTER (LANG(?langLabel) = \"en\")\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\" . }\n}\nGROUP BY ?countryLabel ?capitalLabel\nORDER BY ?countryLabel\n"
+  },
+  {
+    "id": "CQ11_manual_dbpedia",
+    "code": "CQ11 (Direct dbpedia",
+    "title": "CQ11 (run directly on the DBpedia endpoint https://dbpedia.org/sparql ): English abstract of each historical event that our graph links to DBpedia.",
+    "file": "sparql/CQ11_manual_dbpedia.rq",
+    "federated": false,
+    "directEndpoint": true,
+    "sparql": "# CQ11 (run directly on the DBpedia endpoint https://dbpedia.org/sparql ): English abstract of each historical event that our graph links to DBpedia.\n# The DBpedia resources below are the owl:sameAs targets stored in our graph for the confirmed historical events.\nPREFIX dbo: <http://dbpedia.org/ontology/>\nSELECT ?dbp (SUBSTR(STR(?abstract), 1, 250) AS ?description)\nWHERE {\n  VALUES ?dbp { <http://dbpedia.org/resource/2016_Accra_floods> <http://dbpedia.org/resource/Ethiopia_Scout_Association> <http://dbpedia.org/resource/Free_Access_to_Law_Movement> <http://dbpedia.org/resource/German_Youth_Movement> <http://dbpedia.org/resource/S%C3%A3o_Paulo_Revolt_of_1924> <http://dbpedia.org/resource/Scouts_Australia> }\n  ?dbp dbo:abstract ?abstract . FILTER (LANG(?abstract) = \"en\")\n}\n"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "tripleCount": 190240,
+  "artifactCount": 18823,
+  "sourceRecordCount": 18823,
+  "countryCount": 29,
+  "continentCount": 6,
+  "categoryCount": 7,
+  "sharedArtifactCount": 34,
+  "nativeNameCount": 9924,
+  "linkedCountryCount": 29,
+  "linkedArtifactCount": 27,
+  "associationCount": 18869,
+  "categoryCounts": {
+    "clothing_and_accessories": 2563,
+    "cuisine": 2780,
+    "historical_events": 2826,
+    "holidays_and_festivals": 1954,
+    "landmarks": 2900,
+    "sports_people": 2900,
+    "sports_teams": 2900
+  },
+  "continentCounts": {
+    "africa": {
+      "countries": 5,
+      "artifacts": 3078
+    },
+    "asia": {
+      "countries": 9,
+      "artifacts": 5753
+    },
+    "europe": {
+      "countries": 7,
+      "artifacts": 4701
+    },
+    "north_america": {
+      "countries": 3,
+      "artifacts": 1971
+    },
+    "oceania": {
+      "countries": 1,
+      "artifacts": 670
+    },
+    "south_america": {
+      "countries": 4,
+      "artifacts": 2674
+    }
+  },
+  "sportsVsNonSports": {
+    "sports": 5800,
+    "nonSports": 13023
+  }
+}
